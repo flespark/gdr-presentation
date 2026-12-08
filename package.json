@@ -1,0 +1,19 @@
+{
+  "name": "gdr-osdt-presentation",
+  "private": true,
+  "description": "OSDT presentation slides for GDR (GDB RTOS helper framework) built with Slidev",
+  "scripts": {
+    "dev": "slidev --open",
+    "build": "slidev build",
+    "export": "slidev export --output dist/gdr-osdt-slides.pdf",
+    "export:clicks": "slidev export --with-clicks --output dist/gdr-osdt-slides-clicks.pdf",
+    "export:png": "slidev export --format png --output dist/slides-png"
+  },
+  "dependencies": {
+    "@slidev/cli": "^51.0.0",
+    "@slidev/theme-default": "latest"
+  },
+  "devDependencies": {
+    "playwright-chromium": "^1.50.0"
+  }
+}

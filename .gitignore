@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.slidev/
+.DS_Store
+*.log
+
+# Reference copy of GDR repository (do not commit into presentation repo)
+gdr/
