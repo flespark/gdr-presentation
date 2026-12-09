@@ -1,6 +1,6 @@
 # GDR OSDT 演讲幻灯片（Slidev + AI 混合图解流水线）
 
-OSDT 开源开发工具大会演讲《用 Agent 造一个多 RTOS GDB 调试框架：GDR 架构演进与实验驱动开发实战》的 Slidev 源码仓库，同时提供一套可复用的**「Slidev 原生 + Gemini Nano Banana 2K 图解 + Pillow 统一水印 + 可选 PaddleOCR 校验/真字体重绘」**混合制图工程流水线。
+OSDT 开源开发工具大会演讲《用 Agent 造一个多 RTOS GDB 调试框架：GDR 架构演进与实验驱动开发实践》的 Slidev 源码仓库，同时提供一套可复用的**「Slidev 原生 + Gemini Nano Banana 2K 图解 + Pillow 统一水印 + 可选 PaddleOCR 校验/真字体重绘」**混合制图工程流水线。
 
 ## 核心特性
 
@@ -28,7 +28,9 @@ OSDT 开源开发工具大会演讲《用 Agent 造一个多 RTOS GDB 调试框�
 │   └── slides/                     # 后期处理完成的 1920×1080 成品图解页
 ├── scripts/
 │   ├── generate_slide.py           # 一键流水线：API 出图 → 统一水印 → 可选 OCR/真字体重绘
-│   └── postprocess_slide.py        # 独立后期脚本：2K 下采样锐化、统一水印、OCR 与真字体重绘
+│   ├── postprocess_slide.py        # 独立后期脚本：2K 下采样锐化、统一水印、OCR 与真字体重绘
+│   ├── check_layout.mjs            # Playwright DOM 排版几何校验（溢出、留白、分栏对齐）
+│   └── check_slides_png.py         # 离线 PNG 扫描：基于 Pillow 检查导出页底边溢出与留白率
 ├── docs/banana-prompt-spec.md      # 核心图解页 Prompt 编写与后期处理规范
 ├── pyproject.toml                  # uv 管理的 Python 依赖声明（含可选 ocr 分组）
 ├── package.json                    # Slidev 预览与导出脚本
@@ -49,6 +51,8 @@ pnpm build          # 构建静态站点
 pnpm export         # 导出 PDF 到 dist/gdr-osdt-slides.pdf
 pnpm export:clicks  # 导出包含分步动画的 PDF
 pnpm export:png     # 逐页导出 PNG 到 dist/slides-png/（便于视觉走查）
+pnpm check:layout   # Playwright DOM 几何校验（需先启动 pnpm dev）
+pnpm check:png      # 离线扫描 dist/slides-png/*.png 的溢出与留白（需先 uv sync + pnpm export:png）
 ```
 
 ### 2. 核心图解页自动生成流水线（Python + `uv`）

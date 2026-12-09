@@ -7,7 +7,9 @@
     "build": "slidev build",
     "export": "slidev export --output dist/gdr-osdt-slides.pdf",
     "export:clicks": "slidev export --with-clicks --output dist/gdr-osdt-slides-clicks.pdf",
-    "export:png": "slidev export --format png --output dist/slides-png"
+    "export:png": "slidev export --format png --output dist/slides-png",
+    "check:layout": "node scripts/check_layout.mjs",
+    "check:png": "uv run scripts/check_slides_png.py"
   },
   "dependencies": {
     "@slidev/cli": "^51.0.0",

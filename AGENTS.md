@@ -72,4 +72,8 @@ gdr/                        Read-only local reference checkout of flespark/gdr (
 1. Edit the owning chapter file under `pages/` rather than bloating `slides.md`.
 2. For hero diagram slides, edit prompts/tokens in `assets/slide-prompts.yaml`, ensure Python dependencies are synced via `uv sync` (add `--extra ocr` for OCR/font-retyping), and regenerate via `uv run scripts/generate_slide.py --id <slide-id>` (or re-run `uv run scripts/postprocess_slide.py --id <slide-id> [--retype-fonts]`).
 3. Preview locally with `pnpm dev` (or `npm run dev`) to check layout flow and animations, and verify production bundling with `pnpm build`.
-4. Before finalizing major visual changes, export PNGs (`pnpm export:png`) or PDF (`pnpm export`) and visually inspect slides for text overflow, clipped code blocks, or watermark/typography consistency.
+4. **Completion Checklist (完工检查)** — before finalizing any slide or layout edit, run automated checks and inspect exported PNGs (`pnpm export:png` → `dist/slides-png/*.png`):
+   - **Automated Layout Gates**: Run `pnpm check:layout` (Playwright DOM geometry check against `pnpm dev`) and `pnpm check:png` (offline Pillow PNG overflow/whitespace scanner on `dist/slides-png/`).
+   - **Zero Page Overflow (严禁页面溢出)**: Every slide's text, bullets, tables, callouts, and code blocks must fit comfortably inside the 16:9 viewport with clean bottom/right breathing room above the slide edge and bottom-right watermark — never clipped or pushed out of frame.
+   - **Multi-Column & Grid Alignment (分栏与框格对齐)**: Adjacent card stacks, tables, and multi-column grids must align cleanly on their top/bottom edges with balanced horizontal gutters.
+   - **Watermark & Typography Consistency**: Single uniform bottom-right monochrome GDR watermark (no double watermark), consistent peer typography, and no clipped code blocks or cramped diagrams.
