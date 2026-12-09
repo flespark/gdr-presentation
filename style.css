@@ -1,25 +1,131 @@
 :root {
   --slidev-theme-primary: #2563eb;
+  --wb-bg: #fafaf7;
+  --wb-surface: #ffffff;
+  --wb-ink: #1e293b;
+  --wb-muted: #475569;
+  --wb-blue: #2563eb;
+  --wb-blue-soft: #e0f2fe;
+  --wb-yellow: #fef08a;
+  --wb-yellow-soft: #fef9c3;
+  --wb-mint: #059669;
+  --wb-mint-soft: #dcfce7;
+  --wb-amber: #d97706;
+  --wb-amber-soft: #fef3c7;
+  --wb-coral: #e11d48;
+  --wb-coral-soft: #fff1f2;
 }
 
 .slidev-layout {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--wb-bg);
+  color: var(--wb-ink);
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Inter", sans-serif;
 }
 
+/* Uniform monochrome GDR pocket-watch watermark cropped identically across every slide */
+.slidev-layout::after {
+  content: "";
+  position: absolute;
+  right: -52px;
+  bottom: -52px;
+  width: 220px;
+  height: 220px;
+  background-image: url("/images/gdr-icon.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  filter: grayscale(100%) contrast(105%) brightness(1.06);
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.slidev-layout > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Full-bleed Banana hero diagram slides (watermark already composited by scripts/postprocess_slide.py) */
+.slidev-layout.wb-full-image {
+  padding: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slidev-layout.wb-full-image::after {
+  display: none;
+}
+
+.wb-slide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Typography & bright marker accents */
 .slidev-layout h1 {
-  font-size: 1.85rem;
-  line-height: 1.3;
-  margin-bottom: 0.9rem;
+  font-size: 1.78rem;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--wb-ink);
+  margin-bottom: 0.85rem;
+  display: inline-block;
+  padding-bottom: 0.22rem;
+  border-bottom: 4px solid var(--wb-yellow);
+}
+
+.slidev-layout.section h1,
+.slidev-layout.center h1 {
+  border-bottom-color: var(--wb-blue);
 }
 
 .slidev-layout h2 {
-  font-size: 1.25rem;
-  line-height: 1.4;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--wb-ink);
+}
+
+.slidev-layout h3 {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--wb-ink);
+  margin-bottom: 0.45rem;
+}
+
+.slidev-layout ul,
+.slidev-layout ol {
+  line-height: 1.55;
+}
+
+.slidev-layout li {
+  margin-bottom: 0.25rem;
 }
 
 .slidev-layout table {
   font-size: 0.82rem;
   line-height: 1.4;
+  border-collapse: collapse;
+  background: var(--wb-surface);
+  border: 1.5px solid var(--wb-ink);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.slidev-layout th {
+  background: var(--wb-blue-soft);
+  color: var(--wb-ink);
+  font-weight: 600;
+  border-bottom: 1.5px solid var(--wb-ink);
+}
+
+.slidev-layout td,
+.slidev-layout th {
+  padding: 0.42rem 0.65rem;
 }
 
 .slidev-layout pre,
@@ -27,20 +133,119 @@
   font-family: "JetBrains Mono", "Fira Code", Menlo, Monaco, Consolas, monospace;
 }
 
-.callout {
-  border-left: 4px solid #2563eb;
-  background: rgba(37, 99, 235, 0.08);
-  padding: 0.7rem 1rem;
-  border-radius: 0.35rem;
-  margin-top: 0.8rem;
-  font-size: 0.92rem;
+/* Tag badge — always sits cleanly on its own line above h1 */
+.wb-tag {
+  display: table;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--wb-blue);
+  background: var(--wb-blue-soft);
+  border: 1.5px solid var(--wb-blue);
+  border-radius: 999px;
+  padding: 0.14rem 0.72rem;
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.02em;
 }
 
-.callout-warn {
-  border-left: 4px solid #d97706;
-  background: rgba(217, 119, 6, 0.1);
-  padding: 0.7rem 1rem;
-  border-radius: 0.35rem;
-  margin-top: 0.8rem;
-  font-size: 0.92rem;
+/* Clean single-line callouts */
+.callout {
+  border: 1.5px solid var(--wb-ink);
+  border-left: 4px solid var(--wb-blue);
+  background: var(--wb-surface);
+  padding: 0.65rem 0.95rem;
+  border-radius: 10px;
+  margin-top: 0.75rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.callout-warn,
+.wb-guard {
+  border: 1.5px solid var(--wb-coral);
+  background: var(--wb-coral-soft);
+  color: #9f1239;
+  padding: 0.62rem 1rem;
+  border-radius: 10px;
+  margin-top: 0.7rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* Tactile sticky-note card for distinct side-note callouts */
+.wb-sticky {
+  position: relative;
+  background: var(--wb-yellow-soft);
+  border: 1.5px solid var(--wb-ink);
+  border-radius: 6px;
+  padding: 0.9rem 1rem 0.85rem;
+  box-shadow: 4px 5px 0 rgba(30, 41, 59, 0.12);
+  transform: rotate(-1.2deg);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.wb-sticky::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--wb-coral);
+  border: 1.5px solid var(--wb-ink);
+  box-shadow: 0 2px 2px rgba(30, 41, 59, 0.2);
+}
+
+.wb-sticky-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--wb-ink);
+  padding-bottom: 0.3rem;
+  margin-bottom: 0.45rem;
+  border-bottom: 1.5px solid rgba(30, 41, 59, 0.25);
+}
+
+/* Balanced single-line bottom cards */
+.wb-card-mint {
+  border: 1.5px solid var(--wb-mint);
+  background: #f0fdf4;
+  border-radius: 10px;
+  padding: 0.65rem 0.95rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.wb-card-mint .wb-card-title {
+  font-weight: 700;
+  color: #065f46;
+  margin-bottom: 0.2rem;
+}
+
+.wb-card-amber {
+  border: 1.5px solid var(--wb-amber);
+  background: #fffbeb;
+  border-radius: 10px;
+  padding: 0.65rem 0.95rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.wb-card-amber .wb-card-title {
+  font-weight: 700;
+  color: #92400e;
+  margin-bottom: 0.2rem;
+}
+
+/* Crisp single-line whiteboard diagram styling for Mermaid */
+.mermaid {
+  display: flex;
+  justify-content: center;
+}
+
+.mermaid svg {
+  max-width: 100%;
+  height: auto;
 }

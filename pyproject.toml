@@ -1,0 +1,21 @@
+[project]
+name = "gdr-osdt-presentation"
+version = "0.1.0"
+description = "OSDT presentation slides for GDR (GDB RTOS helper framework) with a hybrid Slidev + Gemini (Nano Banana) diagram automation pipeline."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "google-genai>=1.0.0",
+  "pillow>=10.0.0",
+  "pyyaml>=6.0.0",
+]
+
+[project.optional-dependencies]
+ocr = [
+  "paddleocr>=2.7.0",
+  "paddlepaddle>=2.6.0",
+]
+
+[tool.uv]
+package = false

@@ -32,34 +32,16 @@ layout: default
 -->
 
 ---
-layout: default
+layout: full
+class: wb-full-image
 ---
 
-# 面向对象的多 RTOS 兼容分层架构
-
-```mermaid
-flowchart TB
-  Entry["src/gdr.py（组合根：参数解析 / 适配器注册 / 会话生命周期）"]
-  Core["src/core/（零 RTOS 标识：RtosAdapter 协议 · GDB 桥接 · Layout · CLI/API · ELF/指令解码 · 纯回溯引擎）"]
-  RTT["src/rtthread/（3.1.x / 4.x 布局、导航、诊断、切换分析）"]
-  FRT["src/freertos/（10.3–11.3 六通道发现、Heap、MPU/SMP、切换分析）"]
-  Clients["统一输出：终端弹性表格 · 版本化 JSON API ($gdr_json) · VS Code 面板"]
-
-  Entry --> Core
-  Entry --> RTT
-  Entry --> FRT
-  RTT -. 实现 RtosAdapter .-> Core
-  FRT -. 实现 RtosAdapter .-> Core
-  Core --> Clients
-```
-
-- **配置探测优于版本硬编码**：从 ELF 符号与 `-g3` DWARF 宏动态探测 SMP / Heap / IPC 开关
-- **单一采集器多端复用**：CLI、JSON API 与 VS Code 扩展共享同一 `ObjectTable` / `ColumnSpec` 契约
+<img :src="'/images/slides/arch-multi-rtos.png'" alt="多 RTOS 兼容分层架构" class="wb-slide-img" />
 
 <!--
 重点讲清楚两件事：
 1. src/core/ 里完全不包含任何 RTOS 名称，并用单元测试 test_boundary.py 锁死。接入新 RTOS 只需实现 RtosAdapter 协议。
-2. 终端命令和 VS Code 插件共用同一套采集器与带类型契约的中间表，不存在两套逻辑漂移。
+2. 统一输出层由 src/core/ 单一采集器驱动，同时产出终端表格与版本化 JSON API，再由 JSON API 向上支撑 VS Code 面板，确保 CLI 与 GUI 永不漂移。
 -->
 
 ---
@@ -106,22 +88,11 @@ GDR 之所以敢放手让 Agent 持续推进复杂功能，底层靠的是 SDD�
 -->
 
 ---
-layout: default
+layout: full
+class: wb-full-image
 ---
 
-# 栈回溯（Backtrace）落地决策：Fail-Closed 绝不暴力扫栈
-
-```mermaid
-flowchart LR
-  Seed["1. 种子与栈段验证<br/>ELF属性 / 汇编轮廓 / 栈界"] --> EHABI["2. ARM EHABI<br/>.ARM.exidx/.extab"]
-  EHABI --> CFI["3. DWARF CFI<br/>.debug_frame / .eh_frame"]
-  CFI --> Leaf["4. 指令级 Leaf 证明<br/>直行无栈变叶子函数"]
-  Leaf --> Epi["5. ARM Epilogue 证明<br/>内建解码器前向推演"]
-  Epi --> FP["6. 空白区 FP 回退<br/>元数据报错时严禁回退"]
-```
-
-- **核心取舍**：宁可给出精确的 `stop_reason` 明确停机，也绝不扫描裸栈猜返回地址、误导排查方向
-- **零外部反汇编依赖**：内置轻量 ARM / Thumb / RISC-V 指令解码器，纯 Python 在 GDB 内直接运行
+<img :src="'/images/slides/backtrace-fail-closed.png'" alt="栈回溯决策：Fail-Closed 绝不暴力扫栈" class="wb-slide-img" />
 
 <!--
 栈回溯是整个项目最硬核的一块。我们明确拒绝“扫栈猜地址”的启发式做法，坚持 Fail-Closed：每一步必须有元数据或指令级证明，一旦元数据损坏或遇到未验证端口，立刻报出结构化停机原因。

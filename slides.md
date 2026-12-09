@@ -1,6 +1,7 @@
 ---
 theme: default
-title: 用 Agent 造一个多 RTOS GDB 调试框架：GDR 架构演进与实验驱动开发实战
+colorSchema: light
+title: 用 Agent 造一个多 RTOS GDB 调试框架：GDR 架构演进与实验驱动开发实践
 info: |
   OSDT 开源开发工具大会演讲幻灯片
   项目仓库：https://github.com/flespark/gdr
@@ -13,9 +14,9 @@ mdc: true
 aspectRatio: 16/9
 ---
 
-# 用 Agent 造一个多 RTOS GDB 调试框架
+# 用 Agent 造一个多 RTOS<br/>GDB 调试框架
 
-## GDR 架构演进与实验驱动开发实战
+## GDR 架构演进与实验驱动开发实践
 
 <div class="pt-8 text-base opacity-80">
   OSDT 开源开发工具大会

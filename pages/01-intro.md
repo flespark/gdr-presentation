@@ -57,7 +57,7 @@ class: text-center
   </div>
   <div class="callout">
     <strong>二、Agent 实战经验</strong><br/>
-    实验驱动、文档门控、全局盲区与人类直觉底线
+    实验驱动、文档门控、全局盲区与可维护性边界
   </div>
   <div class="callout">
     <strong>三、待推进工作</strong><br/>

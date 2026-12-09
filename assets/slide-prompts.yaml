@@ -1,0 +1,89 @@
+style_prefix: >-
+  A clean, airy, bright 16:9 technical conference presentation slide in a minimalist
+  single-line ink-pen whiteboard style on a completely solid plain soft-white background
+  (#FAFAF7) with NO dot grid, NO paper texture, and NO watermark or logo in any corner
+  (leave the bottom-right corner completely blank and empty). Color palette: crisp
+  dark-slate ink (#1E293B) for clean SINGLE-LINE strokes (1.5px, NO sketchy double lines
+  or pencil scribbles), bright sky blue (#2563EB / soft sky fill #E0F2FE), soft
+  highlighter yellow (#FEF08A), soft mint green (#DCFCE7), soft warm amber (#FEF3C7),
+  and crisp coral red (#E11D48 / soft rose fill #FFF1F2) strictly for Fail-Closed / error
+  guardrails. Ultra-legible crisp Chinese and English technical typography with STRICT
+  peer-element typographic consistency (all peer boxes in the same row or tier MUST use
+  the exact same font weight, font size, and alignment—never bold one box while leaving
+  sibling boxes unbolded), flat 2D presentation slide view, zero watermark.
+
+slides:
+  - id: arch-multi-rtos
+    prompt: >-
+      Top-left features a clean light-blue pill tag "GDR 架构设计" above a crisp bold Chinese
+      title "多 RTOS 兼容分层架构" with a soft highlighter-yellow stroke underneath.
+      Center-left features a spacious, strictly symmetrical 4-tier layered architecture
+      diagram: Tier 1 (centered at top): single-line rounded box "src/gdr.py" with subtitle
+      "组合根 · 会话生命周期" in soft blue fill; clean downward solid arrow to Tier 2 (wide
+      centered focal box): "src/core/（零 RTOS 标识）" with a crisp bright-blue single-line
+      border and airy sky-blue fill, evenly enclosing 4 crisp white pills with identical
+      medium font weight and size: "RtosAdapter 协议" · "CLI / API" · "指令解码" · "栈回溯状态机".
+      Below Tier 2 with generous vertical spacing is Tier 3: two symmetrically sized
+      side-by-side boxes aligned with Tier 2's left and right edges, leaving a clean open
+      vertical channel in the center—left box "src/rtthread/" ("3.1 / 4.x") in soft mint
+      fill, right box "src/freertos/" ("10.3–11.3") in soft amber fill, both using identical
+      bold title weight and regular subtitle weight, with clean dashed single-line arrows
+      pointing upward to src/core/ labeled "实现 RtosAdapter". ONE single clean solid downward
+      arrow goes straight down from the bottom center of src/core/ through the open middle
+      channel between the two adapters directly to the top of Tier 4. Tier 4 is a wide, clean
+      DASHED-BORDER grouping container (dashed slate outline, white fill) labeled "统一输出"
+      on its top border, spanning the exact same width as Tier 2. Inside this dashed
+      "统一输出" container on ONE single horizontal row are three crisp white single-line
+      boxes with identical font weight and size, each with a clean minimal matching
+      single-line leading icon: left box "[table grid icon] 终端表格", middle box
+      "[curly braces {} icon] JSON API", and a crisp solid horizontal arrow pointing right
+      from "JSON API" to the right box "[sidebar panel icon] VS Code 面板". On the right
+      margin (well separated with ample whitespace) is a tactile pale-yellow sticky note
+      with a small coral pushpin at the top center, subtle gentle tilt, and soft shadow
+      reading "核心铁律" and two concise bullets: "• 绝不驱动目标" and "• 零外部依赖".
+    require:
+      - "src/gdr.py"
+      - "src/core/"
+      - "RtosAdapter"
+      - "栈回溯状态机"
+      - "src/rtthread/"
+      - "src/freertos/"
+      - "统一输出"
+      - "终端表格"
+      - "JSON API"
+      - "VS Code"
+    forbid:
+      - "纯回溯引擎"
+
+  - id: backtrace-fail-closed
+    prompt: >-
+      Top-left features a clean light-blue pill tag "Backtrace 核心机制" above a crisp bold
+      Chinese title "栈回溯决策：Fail-Closed 绝不暴力扫栈" with a clean bright-blue
+      underline stroke. Across the center is a spacious, perfectly balanced horizontal
+      flowchart of 5 equal-height clean single-line white rounded rectangles connected
+      left-to-right by crisp single-line dark-slate arrows, with ultra-concise text and NO
+      redundant English translations. CRITICAL: ALL 5 step titles ("1. 栈界与轮廓",
+      "2. ARM EHABI", "3. DWARF CFI", "4. Leaf 证明", "5. Epilogue 推演") MUST use the EXACT
+      SAME semibold font weight and identical font size across all 5 boxes (do NOT bold step 1
+      more than steps 2–5). Place ".ARM.exidx" neatly inside box 2 below "2. ARM EHABI" and
+      ".debug_frame" neatly inside box 3 below "3. DWARF CFI" in smaller regular muted-gray
+      font. Below boxes 2, 3, and 4, clean vertical dashed coral-red arrows point down to a
+      single crisp coral-red single-line bordered box with soft rose fill and a simple warning
+      triangle icon containing ONLY ONE concise line of text: "元数据报错 → 立即停机（stop_reason），严禁暴力扫栈"
+      (NO second subtitle line). At the bottom are two symmetrically balanced, spacious
+      single-line cards with identical title weight and body weight: left card in soft mint
+      tint with emerald single-line border reading "内置轻解码器" and one concise line "纯
+      Python 零外部依赖，跨平台无侵入"; right card in soft amber tint with amber single-line
+      border reading "明确边界" and one concise line "不支持 -flto · 跨核返回 smp-no-context".
+    require:
+      - "ARM EHABI"
+      - ".ARM.exidx"
+      - "DWARF CFI"
+      - ".debug_frame"
+      - "stop_reason"
+      - "-flto"
+      - "smp-no-context"
+    forbid:
+      - "heuristic"
+      - "Leaf validation"
+      - "Epilogue simulation"
