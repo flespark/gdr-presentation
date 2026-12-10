@@ -1,0 +1,171 @@
+{
+  "tdd-ci-architecture": {
+    "mutation-tiers": {
+      "left": 67.08,
+      "top": 27.04,
+      "mode": "box-top-right",
+      "query": "纯逻辑变异测试",
+      "matched_text": "纯逻辑变异测试",
+      "confidence": 0.999,
+      "border_detected": true,
+      "ocr_box_px": [
+        996.0,
+        278.0,
+        1184.0,
+        318.0
+      ]
+    },
+    "snapshot-negative": {
+      "left": 47.24,
+      "top": 78.24,
+      "mode": "box-top-right",
+      "query": "无 QEMU 快速专项",
+      "matched_text": "无QEMU快速专项",
+      "confidence": 0.999,
+      "border_detected": true,
+      "ocr_box_px": [
+        612.0,
+        834.0,
+        834.0,
+        872.0
+      ]
+    },
+    "bare-eh-frame": {
+      "left": 75.62,
+      "top": 46.57,
+      "mode": "box-top-right",
+      "query": "3. 集成测试",
+      "matched_text": "3.集成测试",
+      "confidence": 1.0,
+      "border_detected": true,
+      "ocr_box_px": [
+        1172.0,
+        494.0,
+        1312.0,
+        530.0
+      ]
+    }
+  },
+  "backtrace-fail-closed": {
+    "step1-bounds": {
+      "left": 18.91,
+      "top": 36.02,
+      "mode": "box-top-right",
+      "query": "1. 栈界与轮廓",
+      "matched_text": "1.栈界与轮廓",
+      "confidence": 0.97,
+      "border_detected": true,
+      "ocr_box_px": [
+        146.0,
+        419.0,
+        340.0,
+        455.0
+      ]
+    },
+    "step2-ehabi": {
+      "left": 37.55,
+      "top": 36.02,
+      "mode": "box-top-right",
+      "query": "2. ARM EHABI",
+      "matched_text": "2. ARM EHABI",
+      "confidence": 0.971,
+      "border_detected": true,
+      "ocr_box_px": [
+        498.0,
+        401.0,
+        704.0,
+        435.0
+      ]
+    },
+    "step3-cfi": {
+      "left": 56.25,
+      "top": 36.02,
+      "mode": "box-top-right",
+      "query": "3. DWARF CFI",
+      "matched_text": "3. DWARF CFI",
+      "confidence": 0.973,
+      "border_detected": true,
+      "ocr_box_px": [
+        858.0,
+        401.0,
+        1062.0,
+        435.0
+      ]
+    },
+    "step4-leaf": {
+      "left": 74.9,
+      "top": 36.02,
+      "mode": "box-top-right",
+      "query": "4. 叶函数返回证明",
+      "matched_text": "4.叶函数返回证明",
+      "confidence": 0.998,
+      "border_detected": true,
+      "ocr_box_px": [
+        1188.0,
+        419.0,
+        1446.0,
+        453.0
+      ]
+    },
+    "step5-epilogue": {
+      "left": 93.59,
+      "top": 36.02,
+      "mode": "box-top-right",
+      "query": "5. 函数尾声指令推演",
+      "matched_text": "5.函数尾声指令推演",
+      "confidence": 0.998,
+      "border_detected": true,
+      "ocr_box_px": [
+        1550.0,
+        419.0,
+        1802.0,
+        453.0
+      ]
+    },
+    "no-gdb-unwind": {
+      "left": 32.66,
+      "top": 77.04,
+      "mode": "box-top-right",
+      "query": "不依赖 GDB 已有栈回溯",
+      "matched_text": "不依赖GDB已有栈回溯",
+      "confidence": 0.98,
+      "border_detected": true,
+      "ocr_box_px": [
+        140.0,
+        854.0,
+        486.0,
+        887.0
+      ]
+    },
+    "design-layers": {
+      "left": 63.12,
+      "top": 77.04,
+      "mode": "box-top-right",
+      "query": "三层解耦与跨栈门控",
+      "matched_text": "三层解耦与跨栈门控",
+      "confidence": 0.99,
+      "border_detected": true,
+      "ocr_box_px": [
+        724.0,
+        852.0,
+        1022.0,
+        891.0
+      ]
+    },
+    "build-reqs": {
+      "left": 93.44,
+      "top": 77.22,
+      "mode": "box-top-right",
+      "query": "编译要求",
+      "matched_text": "编译要求",
+      "confidence": 0.999,
+      "border_detected": true,
+      "ocr_box_px": [
+        1306.0,
+        850.0,
+        1442.0,
+        891.0
+      ]
+    }
+  }
+}

@@ -35,7 +35,8 @@ OSDT 开源开发工具大会演讲《用 Agent 造一个多 RTOS GDB 调试框�
 ├── pyproject.toml                  # uv 管理的 Python 依赖声明（含可选 ocr 分组）
 ├── package.json                    # Slidev 预览与导出脚本
 ├── AGENTS.md                       # 面向 AI Agent 协作的排版预算、事实核验与制图规范
-└── LICENSE                         # MIT License
+├── LICENSE                         # 代码与脚本许可证（MIT License）
+└── LICENSE-CONTENT                 # 幻灯片与图解内容许可证（CC BY-SA 4.0）
 ```
 
 ## 快速开始
@@ -96,4 +97,7 @@ uv run scripts/postprocess_slide.py --id backtrace-fail-closed --retype-fonts
 
 ## 开源协议
 
-本项目基于 [MIT License](LICENSE) 开源。
+本仓库按内容类型采用双许可：
+
+- **幻灯片正文、演讲备注、文档与图解素材**（`slides.md`、`pages/`、`docs/`、`assets/`、`public/images/`）：采用 [CC BY-SA 4.0（署名-相同方式共享 4.0 国际许可协议）](LICENSE-CONTENT)
+- **源码、Vue 交互组件、样式与自动化脚本**（`components/`、`scripts/`、`setup/`、`style.css` 等）：采用 [MIT License](LICENSE)

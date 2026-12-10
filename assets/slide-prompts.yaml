@@ -22,29 +22,41 @@ slides:
       "组合根 · 会话生命周期" in soft blue fill; clean downward solid arrow to Tier 2 (wide
       centered focal box): "src/core/（零 RTOS 标识）" with a crisp bright-blue single-line
       border and airy sky-blue fill, evenly enclosing 4 crisp white pills with identical
-      medium font weight and size: "RtosAdapter 协议" · "CLI / API" · "指令解码" · "栈回溯状态机".
+      medium font weight and size: "适配器契约与布局" · "GDB 桥接与 ELF 解析" · "多架构指令解码" · "栈回溯状态机".
       Below Tier 2 with generous vertical spacing is Tier 3: two symmetrically sized
       side-by-side boxes aligned with Tier 2's left and right edges, leaving a clean open
       vertical channel in the center—left box "src/rtthread/" ("3.1 / 4.x") in soft mint
       fill, right box "src/freertos/" ("10.3–11.3") in soft amber fill, both using identical
-      bold title weight and regular subtitle weight, with clean dashed single-line arrows
-      pointing upward to src/core/ labeled "实现 RtosAdapter". ONE single clean solid downward
-      arrow goes straight down from the bottom center of src/core/ through the open middle
-      channel between the two adapters directly to the top of Tier 4. Tier 4 is a wide, clean
-      DASHED-BORDER grouping container (dashed slate outline, white fill) labeled "统一输出"
-      on its top border, spanning the exact same width as Tier 2. Inside this dashed
-      "统一输出" container on ONE single horizontal row are three crisp white single-line
-      boxes with identical font weight and size, each with a clean minimal matching
+      bold title weight and regular subtitle weight, with clean dashed dark-slate single-line
+      arrows pointing upward to src/core/ labeled "实现 RtosAdapter". ONE single clean solid
+      dark-slate downward arrow goes straight down from the bottom center of src/core/ through
+      the open middle channel between the two adapters directly to the top of Tier 4. Tier 4
+      is a wide, clean DASHED-BORDER grouping container (dashed slate outline, white fill)
+      labeled "统一输出" on its top border, spanning the exact same width as Tier 2. Inside
+      this dashed "统一输出" container on ONE single horizontal row are three crisp white
+      single-line boxes with identical font weight and size, each with a clean minimal matching
       single-line leading icon: left box "[table grid icon] 终端表格", middle box
-      "[curly braces {} icon] JSON API", and a crisp solid horizontal arrow pointing right
-      from "JSON API" to the right box "[sidebar panel icon] VS Code 面板". On the right
-      margin (well separated with ample whitespace) is a tactile pale-yellow sticky note
-      with a small coral pushpin at the top center, subtle gentle tilt, and soft shadow
-      reading "核心铁律" and two concise bullets: "• 绝不驱动目标" and "• 零外部依赖".
+      "[curly braces {} icon] JSON API", and a crisp solid dark-slate horizontal arrow pointing
+      right from "JSON API" to the right box "[sidebar panel icon] VS Code 面板". On the right
+      side—vertically centered with Tier 2 ("src/core/") and with NO sticky note anywhere on
+      the slide—is a clean dashed-border grouping container with a crisp emerald-green
+      (#059669) dashed outline and soft-white fill labeled "数据来源（只读）" on its top
+      border, containing two equal-width stacked single-line rounded white boxes with identical
+      font weight and size: top box "目标内存" (subtitle "停机快照 · 寄存器 / 栈 / 堆") and
+      bottom box "已加载 ELF" (subtitle "DWARF 符号 · 宏 · 回溯表"). CRITICAL VISUAL
+      DISTINCTION FOR ARROWS: all structural/control arrows on the left remain thin dark-slate
+      (#1E293B) single-line arrows, whereas the data-flow connector from the left edge of
+      "数据来源（只读）" pointing LEFT into the right edge of "src/core/（零 RTOS 标识）" MUST
+      be a visually distinct BOLD EMERALD-GREEN (#059669) DOUBLE-LINE DATA-FLOW ARROW (parallel
+      twin lines with a solid filled emerald arrowhead pointing left), clearly labeled with a
+      crisp soft-mint pill badge "通过 GDB" centered above the arrow. Do NOT add any legend
+      box anywhere on the slide. Leave the bottom-right corner completely blank and empty.
     require:
       - "src/gdr.py"
       - "src/core/"
-      - "RtosAdapter"
+      - "适配器契约与布局"
+      - "GDB 桥接与 ELF 解析"
+      - "多架构指令解码"
       - "栈回溯状态机"
       - "src/rtthread/"
       - "src/freertos/"
@@ -52,38 +64,217 @@ slides:
       - "终端表格"
       - "JSON API"
       - "VS Code"
+      - "目标内存"
+      - "已加载 ELF"
+      - "通过 GDB"
     forbid:
       - "纯回溯引擎"
+      - "核心铁律"
+      - "RTOS 解耦准则"
+      - "CLI / API"
 
   - id: backtrace-fail-closed
     prompt: >-
       Top-left features a clean light-blue pill tag "Backtrace 核心机制" above a crisp bold
-      Chinese title "栈回溯决策：Fail-Closed 绝不暴力扫栈" with a clean bright-blue
+      Chinese title "栈回溯决策：不可达即停止，绝不暴力扫栈" with a clean bright-blue
       underline stroke. Across the center is a spacious, perfectly balanced horizontal
       flowchart of 5 equal-height clean single-line white rounded rectangles connected
       left-to-right by crisp single-line dark-slate arrows, with ultra-concise text and NO
       redundant English translations. CRITICAL: ALL 5 step titles ("1. 栈界与轮廓",
-      "2. ARM EHABI", "3. DWARF CFI", "4. Leaf 证明", "5. Epilogue 推演") MUST use the EXACT
+      "2. ARM EHABI", "3. DWARF CFI", "4. 叶函数返回证明", "5. 函数尾声指令推演") MUST use the EXACT
       SAME semibold font weight and identical font size across all 5 boxes (do NOT bold step 1
       more than steps 2–5). Place ".ARM.exidx" neatly inside box 2 below "2. ARM EHABI" and
       ".debug_frame" neatly inside box 3 below "3. DWARF CFI" in smaller regular muted-gray
       font. Below boxes 2, 3, and 4, clean vertical dashed coral-red arrows point down to a
       single crisp coral-red single-line bordered box with soft rose fill and a simple warning
       triangle icon containing ONLY ONE concise line of text: "元数据报错 → 立即停机（stop_reason），严禁暴力扫栈"
-      (NO second subtitle line). At the bottom are two symmetrically balanced, spacious
-      single-line cards with identical title weight and body weight: left card in soft mint
-      tint with emerald single-line border reading "内置轻解码器" and one concise line "纯
-      Python 零外部依赖，跨平台无侵入"; right card in soft amber tint with amber single-line
-      border reading "明确边界" and one concise line "不支持 -flto · 跨核返回 smp-no-context".
+      (NO second subtitle line). At the bottom are THREE symmetrically balanced, equal-width,
+      spacious single-line cards on one horizontal row with identical title weight and body
+      weight (leaving the bottom-right corner clear for watermark): left card in soft mint tint
+      with emerald single-line border reading "不依赖 GDB 已有栈回溯" and concise body "无侵入回溯挂起任务 · 拒绝启发式猜栈 · 可离线模糊验证";
+      middle card in soft sky-blue tint with bright-blue single-line border reading "三层解耦与跨栈门控"
+      and concise body "锚定汇编抗 -Os/-O2，安全跨越 IRQ/Trap/调度窗"; right card in soft amber tint
+      with amber single-line border reading "编译要求" and concise body "必须带 -g3 -gdwarf-4 -funwind-tables，不支持 -flto".
     require:
+      - "不可达即停止"
       - "ARM EHABI"
       - ".ARM.exidx"
       - "DWARF CFI"
       - ".debug_frame"
+      - "叶函数返回证明"
+      - "函数尾声指令推演"
       - "stop_reason"
+      - "不依赖 GDB 已有栈回溯"
+      - "三层解耦与跨栈门控"
+      - "编译要求"
+      - "-g3"
+      - "-gdwarf-4"
+      - "-funwind-tables"
       - "-flto"
-      - "smp-no-context"
     forbid:
+      - "Fail-Closed"
+      - "Leaf"
+      - "Epilogue"
       - "heuristic"
-      - "Leaf validation"
-      - "Epilogue simulation"
+      - "明确边界"
+      - "内置轻解码器"
+    anchors:
+      - id: step1-bounds
+        query: "1. 栈界与轮廓"
+        mode: box-top-right
+        inset_px: [22, 22]
+      - id: step2-ehabi
+        query: "2. ARM EHABI"
+        mode: box-top-right
+        inset_px: [22, 22]
+      - id: step3-cfi
+        query: "3. DWARF CFI"
+        mode: box-top-right
+        inset_px: [22, 22]
+      - id: step4-leaf
+        query: "4. 叶函数返回证明"
+        mode: box-top-right
+        inset_px: [22, 22]
+      - id: step5-epilogue
+        query: "5. 函数尾声指令推演"
+        mode: box-top-right
+        inset_px: [22, 22]
+      - id: no-gdb-unwind
+        query: "不依赖 GDB 已有栈回溯"
+        mode: box-top-right
+        inset_px: [22, 22]
+      - id: design-layers
+        query: "三层解耦与跨栈门控"
+        mode: box-top-right
+        inset_px: [22, 22]
+      - id: build-reqs
+        query: "编译要求"
+        mode: box-top-right
+        inset_px: [22, 22]
+
+  - id: tdd-ci-architecture
+    prompt: >-
+      Top-left features a clean light-blue pill tag "TDD 验证体系" above a crisp bold Chinese
+      title "TDD：主线分层门禁与专项旁路验证架构" with a soft highlighter-yellow underline stroke.
+      NO VS Code extension content anywhere on this slide. Every test tool appears ONLY ONCE
+      (zero duplicate listing). Use a spacious, ultra-clear LEFT-TO-RIGHT backbone diagram on
+      a plain #FAFAF7 whiteboard with crisp dark-slate (#1E293B) single-line strokes.
+      STRICT CARD LAYOUT & ALIGNMENT RULE: Inside EVERY card (mainline Steps 1–3 and all 4
+      bypass cards), ALL text MUST be strictly LEFT-ALIGNED: bold title at the top-left,
+      concise bulleted list items (each item on its own line with a "•" bullet) in the middle,
+      and a compact soft-tinted rounded badge pill at the BOTTOM-LEFT. Never center-align card
+      text or place the badge above the bullet list.
+      STRICT ARROW ROUTING RULE: Prefer clean SHORTEST-PATH straight arrows (direct straight
+      segments or single smooth rounded-corner bends). Do NOT force rigid 90-degree staircase
+      detours, do NOT draw wavy S-curves, and do NOT draw hollow circle/solder-dot endpoints.
+      LEFT COLUMN (4 stacked left-aligned functional-module boxes with identical font
+      size/weight, keeping the M1–M4 prefixes):
+      "M1 核心引擎与桥接" (soft blue tint), "M2 RTOS 适配器" (soft mint tint), "M3 栈回溯与指令解码"
+      (soft rose tint), "M4 文档与规格" (soft slate tint).
+      CENTER MAINLINE BACKBONE (bold, unmistakable bright-blue #2563EB solid FLOW ARROWS
+      running left-to-right across the vertical middle):
+      - FIRST, M1, M2, and M3 flow into Step 1 "1. 静态检查" via a clean, unified MANY-TO-ONE
+        BOLD BRIGHT-BLUE FLOW ARROW (three short straight bright-blue branches from M1, M2, M3
+        smoothly converging at ONE single point into ONE bold bright-blue solid flow arrowhead
+        entering the left center of "1. 静态检查"—matching the exact bold bright-blue solid flow
+        arrow style used between Steps 1, 2, and 3; NOT thin spliced wire lines). Do NOT draw
+        separate arrows from M1–M3 jumping directly into Step 2 or Step 3.
+      - "M4 文档与规格" has its OWN separate thin dark-slate straight arrow pointing directly
+        into the bottom-left of Step 1 "1. 静态检查".
+      - Step 1 "1. 静态检查" ━━▶ Step 2 "2. 单元测试" ━━▶ Step 3 "3. 集成测试" connected by bold
+        bright-blue (#2563EB) solid horizontal flow arrows:
+        * Step 1 "1. 静态检查" (left-aligned):
+          • ruff · pyright
+          • Vale · docs_gate
+          (bottom-left soft-blue badge: "本地 pre-commit + CI").
+        * Step 2 "2. 单元测试" (left-aligned):
+          • Py 3.10 / 3.14
+          • 分级分支覆盖
+          • test_boundary
+          (bottom-left soft-blue badge: "本地快速 + CI 全量").
+        * Step 3 "3. 集成测试" (left-aligned):
+          • RT-Thread (4 Lanes: M/A9/RV/-Os,-O2)
+          • FreeRTOS (10 Lanes: 14宏/版本/SMP+MPU/RV/-Os)
+          • bare-eh-frame (RV64 裸机 CFI)
+          (bottom-left soft-blue badge: "本地单 Lane + CI 全矩阵").
+      ABOVE THE MAINLINE (2 left-aligned targeted bypass cards):
+      - Top-Left Bypass "二进制差分 Oracle":
+        • capstone · pyelftools
+        (bottom-left soft-amber badge: "本地 + CI").
+      - Top-Right Bypass "纯逻辑变异测试":
+        • mutmut (≥95% 杀伤率)
+        (bottom-left soft-amber badge: "本地单模块 · CI PR增量/周全量").
+      BELOW THE MAINLINE (2 left-aligned targeted bypass cards):
+      - Bottom-Left Bypass "无 QEMU 快速专项":
+        • snapshot 静态 ELF 负测
+        • compat-gdb (GDB 12–latest API)
+        (bottom-left soft-rose badge: "纯 GDB 静态 / CI 月度上游").
+      - Bottom-Right Bypass "栈回溯差分模糊":
+        • 本地: Unicorn 轻量 (smoke/init/switch)
+        • 远程 CI: angr 种子 + AFL++ unicornafl + Shadow Stack
+        (bottom-left soft-rose badge: "专项模糊测试").
+      MIDDLE BYPASS ARROWS (OUTWARD shortest-path dashed arrows from Step 2):
+      - From Step 2 "2. 单元测试" pointing OUTWARD via short straight DARK-SLATE DASHED arrows
+        (arrowheads pointing INTO each of the 4 bypass cards: upward into "二进制差分 Oracle" and
+        "纯逻辑变异测试"; downward into "无 QEMU 快速专项" and "栈回溯差分模糊").
+      CLEAN TARGETED BYPASS ARROWS FROM LEFT MODULES (only 3 clean thin shortest-path solid arrows):
+      - From "M3 栈回溯与指令解码" -> thin coral-red (#E11D48) straight/single-bend arrow up-right
+        into "二进制差分 Oracle" (do NOT draw an arrow from M2 to "二进制差分 Oracle") AND thin
+        coral-red arrow down-right into "栈回溯差分模糊".
+      - From "M2 RTOS 适配器" -> thin emerald (#059669) straight/single-bend arrow down-right
+        into "无 QEMU 快速专项".
+      RIGHT COLUMN (positioned in upper-right to middle-right, leaving the bottom-right corner
+      completely blank for watermark): 3 crisp rounded pills with dark-slate single-line borders
+      (NO repeated tool lists inside). CRITICAL VISUAL DISTINCTION FOR RIGHT-COLUMN ARROWS:
+      keep clean shortest-path straight arrows directly into the 3 pills, but make them
+      SLIGHTLY THICKER COLOR-MATCHED SOLID ARROWS (NO dashed lines, NO hollow circle dots):
+      - Soft mint rounded pill "保 RTOS 版本与宏配置" (medium-weight solid emerald #059669 straight
+        arrow from Step 3 "3. 集成测试").
+      - Soft blue rounded pill "保多 ISA 架构差别" (medium-weight solid sky-blue #2563EB straight
+        arrow from Step 3 "3. 集成测试").
+      - Soft amber rounded pill "保编译优化与工具链" (medium-weight solid amber #D97706 straight
+        arrows from Step 3 "3. 集成测试" and "栈回溯差分模糊").
+      CRITICAL: Crisp single-line strokes, strictly left-aligned bulleted cards with bottom-left
+      badges, shortest-path straight arrows (zero wavy curves, zero solder dots), strict peer
+      typography consistency, zero VS Code mention, zero duplicate test names, do NOT write
+      "Tier 1" or "Tier 2", and leave the bottom-right corner completely blank.
+    require:
+      - "核心引擎与桥接"
+      - "RTOS 适配器"
+      - "栈回溯与指令解码"
+      - "文档与规格"
+      - "1. 静态检查"
+      - "2. 单元测试"
+      - "3. 集成测试"
+      - "分级分支覆盖"
+      - "纯逻辑变异测试"
+      - "capstone"
+      - "pyelftools"
+      - "mutmut"
+      - "angr"
+      - "unicornafl"
+      - "bare-eh-frame"
+      - "保 RTOS 版本与宏配置"
+      - "保多 ISA 架构差别"
+      - "保编译优化与工具链"
+    forbid:
+      - "VS Code"
+      - "VSIX"
+      - "extension"
+      - "Node 24"
+      - "Tier 1"
+      - "Tier 2"
+      - "watermark"
+    anchors:
+      - id: mutation-tiers
+        query: "纯逻辑变异测试"
+        mode: box-top-right
+        inset_px: [28, 28]
+      - id: snapshot-negative
+        query: "无 QEMU 快速专项"
+        mode: box-top-right
+        inset_px: [28, 28]
+      - id: bare-eh-frame
+        query: "3. 集成测试"
+        mode: box-top-right
+        inset_px: [28, 28]

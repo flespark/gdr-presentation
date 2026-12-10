@@ -46,6 +46,9 @@ gdr/                        Read-only local reference checkout of flespark/gdr (
    - Separate slides with `---` on its own line.
    - Use built-in layouts (`default`, `section`, `two-cols`, `center`, `statement`) cleanly; avoid fragile absolute pixel positioning.
    - Always include Chinese `<!-- ... -->` speaker notes on content slides to keep spoken narrative aligned with visual points.
+5. **Interactive Audience Aids（面向跨底层领域观众的概念提示与结论解释）**:
+   - **关键概念首次出现 Hover 解释（`<TermTip tip="...">概念</TermTip>`）**：在每个跨领域关键概念（如 `GDB Python`、`container_of`、`TCB`、`Inferior Call`、`SMP`、`MPU`、`DAP`、`Pretty-Printer`、`ABI` 等）**全 deck 第一次出现**的位置包裹 `<TermTip>`；概念文字加粗并以橙黄色强调（可按卡片背景通过 `tone="default|amber|mint|dark"` 调节对比度），Hover 浮窗使用较高透明度背景（不遮挡阅读幻灯片正文），内容控制在**两句话以内**，说明其核心能力并结合 GDR 实际用途。
+   - **直接结论末尾 `(?)` 解释浮窗（`<WhyBtn>...</WhyBtn>`）**：在可能引发观众追问的直接结论句末尾添加 `(?)` 按钮，点击弹出与 Hover 浮窗一致的黑色半透浮窗（无背景虚化、无标题与标题栏；默认弹出在按钮右下角，超出窗口时自动调整为 slide 底部居中；支持鼠标拖动；仅在悬停浮窗时于右上角显示圆形关闭按钮，并支持点击浮窗外或按 `Esc` 关闭），直接给出底层数据结构、组织方式或操作步骤说明（例如解释 RT-Thread / FreeRTOS 的内核对象链表组织与手工查看系统定时器的步骤）。
 
 ## Visual Style & Diagram Conventions
 
@@ -70,10 +73,10 @@ gdr/                        Read-only local reference checkout of flespark/gdr (
 ## Editing & Verification Workflow
 
 1. Edit the owning chapter file under `pages/` rather than bloating `slides.md`.
-2. For hero diagram slides, edit prompts/tokens in `assets/slide-prompts.yaml`, ensure Python dependencies are synced via `uv sync` (add `--extra ocr` for OCR/font-retyping), and regenerate via `uv run scripts/generate_slide.py --id <slide-id>` (or re-run `uv run scripts/postprocess_slide.py --id <slide-id> [--retype-fonts]`).
+2. For hero diagram slides, edit prompts/tokens/anchors in `assets/slide-prompts.yaml`, ensure Python dependencies are synced via `uv sync` (add `--extra ocr` for OCR/font-retyping/anchor locating), and regenerate via `uv run scripts/generate_slide.py --id <slide-id>` (or re-run `uv run scripts/postprocess_slide.py --id <slide-id> [--retype-fonts]`). For hero slides declaring `anchors:`, run `uv run --extra ocr scripts/locate_anchors.py --id <slide-id> --verify` (or `pnpm locate:anchors`) to update `data/slide-anchors.json` and inspect `dist/anchor-debug/<slide-id>-anchors.png`.
 3. Preview locally with `pnpm dev` (or `npm run dev`) to check layout flow and animations, and verify production bundling with `pnpm build`.
 4. **Completion Checklist (完工检查)** — before finalizing any slide or layout edit, run automated checks and inspect exported PNGs (`pnpm export:png` → `dist/slides-png/*.png`):
-   - **Automated Layout Gates**: Run `pnpm check:layout` (Playwright DOM geometry check against `pnpm dev`) and `pnpm check:png` (offline Pillow PNG overflow/whitespace scanner on `dist/slides-png/`).
+   - **Automated Layout & Anchor Gates**: Run `pnpm check:layout` (Playwright DOM geometry check against `pnpm dev`), `pnpm check:anchors` (Playwright check of PaddleOCR-located `(?)` pin positions & popover visibility), and `pnpm check:png` (offline Pillow PNG overflow/whitespace scanner on `dist/slides-png/`).
    - **Zero Page Overflow (严禁页面溢出)**: Every slide's text, bullets, tables, callouts, and code blocks must fit comfortably inside the 16:9 viewport with clean bottom/right breathing room above the slide edge and bottom-right watermark — never clipped or pushed out of frame.
    - **Multi-Column & Grid Alignment (分栏与框格对齐)**: Adjacent card stacks, tables, and multi-column grids must align cleanly on their top/bottom edges with balanced horizontal gutters.
    - **Watermark & Typography Consistency**: Single uniform bottom-right monochrome GDR watermark (no double watermark), consistent peer typography, and no clipped code blocks or cramped diagrams.

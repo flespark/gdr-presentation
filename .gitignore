@@ -6,6 +6,9 @@ dist/
 
 # Python / uv
 .venv/
+.venv-sandbox/
+.uv-python/
+.cache/
 __pycache__/
 *.pyc
 .env

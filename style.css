@@ -239,6 +239,36 @@
   margin-bottom: 0.2rem;
 }
 
+.wb-card-blue {
+  border: 1.5px solid var(--wb-blue);
+  background: #f0f9ff;
+  border-radius: 10px;
+  padding: 0.65rem 0.95rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.wb-card-blue .wb-card-title {
+  font-weight: 700;
+  color: #1d4ed8;
+  margin-bottom: 0.2rem;
+}
+
+.wb-card-slate {
+  border: 1.5px solid #475569;
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 0.65rem 0.95rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.wb-card-slate .wb-card-title {
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 0.2rem;
+}
+
 /* Crisp single-line whiteboard diagram styling for Mermaid */
 .mermaid {
   display: flex;

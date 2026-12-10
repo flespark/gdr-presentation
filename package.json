@@ -9,7 +9,9 @@
     "export:clicks": "slidev export --with-clicks --output dist/gdr-osdt-slides-clicks.pdf",
     "export:png": "slidev export --format png --output dist/slides-png",
     "check:layout": "node scripts/check_layout.mjs",
-    "check:png": "uv run scripts/check_slides_png.py"
+    "check:anchors": "node scripts/check_anchors.mjs",
+    "check:png": "uv run scripts/check_slides_png.py",
+    "locate:anchors": "uv run --extra ocr scripts/locate_anchors.py --all --verify"
   },
   "dependencies": {
     "@slidev/cli": "^51.0.0",
