@@ -71,7 +71,15 @@ slides:
       - "纯回溯引擎"
       - "核心铁律"
       - "RTOS 解耦准则"
-      - "CLI / API"
+    anchors:
+      - id: core-decoupling
+        query: "src/core/（零 RTOS 标识）"
+        mode: box-top-right
+        inset_px: [24, 24]
+      - id: rtos-adapter
+        query: "实现 RtosAdapter"
+        mode: token-right
+        offset_px: [12, 0]
 
   - id: backtrace-fail-closed
     prompt: >-
@@ -81,7 +89,7 @@ slides:
       flowchart of 5 equal-height clean single-line white rounded rectangles connected
       left-to-right by crisp single-line dark-slate arrows, with ultra-concise text and NO
       redundant English translations. CRITICAL: ALL 5 step titles ("1. 栈界与轮廓",
-      "2. ARM EHABI", "3. DWARF CFI", "4. 叶函数返回证明", "5. 函数尾声指令推演") MUST use the EXACT
+      "2. ARM EHABI", "3. DWARF CFI", "4. 叶函数返回证明", "5. Epilogue 推演") MUST use the EXACT
       SAME semibold font weight and identical font size across all 5 boxes (do NOT bold step 1
       more than steps 2–5). Place ".ARM.exidx" neatly inside box 2 below "2. ARM EHABI" and
       ".debug_frame" neatly inside box 3 below "3. DWARF CFI" in smaller regular muted-gray
@@ -102,7 +110,7 @@ slides:
       - "DWARF CFI"
       - ".debug_frame"
       - "叶函数返回证明"
-      - "函数尾声指令推演"
+      - "Epilogue 推演"
       - "stop_reason"
       - "不依赖 GDB 已有栈回溯"
       - "三层解耦与跨栈门控"
@@ -114,7 +122,7 @@ slides:
     forbid:
       - "Fail-Closed"
       - "Leaf"
-      - "Epilogue"
+      - "函数尾声"
       - "heuristic"
       - "明确边界"
       - "内置轻解码器"
@@ -136,7 +144,7 @@ slides:
         mode: box-top-right
         inset_px: [22, 22]
       - id: step5-epilogue
-        query: "5. 函数尾声指令推演"
+        query: "5. Epilogue 推演"
         mode: box-top-right
         inset_px: [22, 22]
       - id: no-gdb-unwind
@@ -151,6 +159,10 @@ slides:
         query: "编译要求"
         mode: box-top-right
         inset_px: [22, 22]
+      - id: flto-detail
+        query: "不支持 -flto"
+        mode: token-right
+        offset_px: [12, 6]
 
   - id: tdd-ci-architecture
     prompt: >-

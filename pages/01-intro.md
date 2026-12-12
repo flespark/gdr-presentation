@@ -4,17 +4,18 @@ layout: default
 
 # 需求背景：嵌入式 RTOS 在 GDB 里的调试痛点
 
-<div class="text-[0.98rem] leading-[1.58] [&_ul]:!my-0 [&_li]:!mb-2.5">
+<div class="text-[0.92rem] leading-[1.48] [&_ul]:!my-0 [&_li]:!mb-1.5">
 
-- **RTOS 间内核对象语义不一致**：跨 RTOS 移植须厘清底层调度、定时与同步语义，偏差会在运行期演变为状态机异常
+- **RTOS 间内核对象语义不一致**：跨 RTOS 移植须厘清底层调度、定时与同步语义，移植时带入偏差会造成难以排查的 BUG <WhyBtn title="内核对象语义差异为何会演变为运行期状态机异常？"><p>跨 RTOS 移植时，上层业务或协议栈往往隐含了对原系统内核行为的假设，API 名称相近但底层语义不同，就会在运行期暴露为难以复现的时序与状态机故障：</p><ol><li><strong>唤醒与调度脱钩</strong>：Zephyr 唤醒高优先级线程后会立即抢占；RT-Thread Nano 的 <code>rt_thread_resume</code> 只把线程放回就绪队列，若漏补 <code>rt_schedule()</code>，任务会延迟到下一次时钟节拍才运行，直接错过严格时序窗口。</li><li><strong>回调上下文与非原子重设</strong>：在 ISR 上下文（<code>k_timer</code> / <code>HARD_TIMER</code>）误调阻塞原语会死锁或触发断言；改时长从单步变为“控制 + 启动”两步，若期间被中断打断易产生竞态或漏触发。</li><li><strong>等待队列策略差异</strong>：RT-Thread 若沿用 <code>FIFO</code> 而非 <code>PRIO</code> 队列，高优先级任务会被低优先级排队阻塞，引发优先级反转与状态机超时。</li></ol></WhyBtn>
 
-<div class="my-3 [&_table]:!text-[0.84rem] [&_table]:!leading-[1.45] [&_th]:!py-2 [&_td]:!py-2 [&_td:first-child]:whitespace-nowrap">
+<div class="my-2 [&_table]:!text-[0.82rem] [&_table]:!leading-[1.42] [&_th]:!py-1.5 [&_td]:!py-1.5 [&_td:first-child]:whitespace-nowrap">
+<div class="text-[0.78rem] text-slate-600 mb-1">表现在 LoRaWAN 协议栈（SWL2001）OSAL 适配上的内核语义差异：</div>
 
 | 内核对象 | Zephyr | RT-Thread Nano |
 | --- | --- | --- |
-| **Task / 调度** | `k_sem_take` / `k_sleep` 挂起，`k_sem_give` 唤醒即抢占；回调转交 `k_work` 线程执行 | `rt_thread_mdelay` 休眠；外部唤醒须 `rt_thread_resume` 后**手动补 `rt_schedule()`** |
-| **Timer** | `k_timer` 回调跑 ISR，再 `k_work_submit` 异步走 SPI；`k_timer_start` 一步重设启动 | 区分硬/软定时器（`lptimer` 定制）；改时长须 `rt_timer_control` + `start`，关 GPIO 不拦定时器 |
-| **IPC / 同步** | `K_SEM_DEFINE(0,1)` 二值信号量直接实现 ISR→线程唤醒与可打断休眠 | 显式区分 `PRIO`/`FIFO` 队列；`rt_mutex` 仅限线程上下文，主循环退化为关中断 + 标志位 |
+| **Task / 调度** | 区分抢占式与协作式线程；`k_wakeup` / `k_sem_give` 唤醒即触发重调度，内置 `k_work` 承接中断下半部 | 仅抢占式 + 时间片轮转；`rt_thread_resume` **不触发调度**，外部唤醒须手动补 `rt_schedule()`，无工作队列 |
+| **Timer** | `k_timer` 回调固定在 ISR 上下文（禁阻塞）；`k_timer_start` 单步完成重设并启动 | 区分 `HARD`（ISR）与 `SOFT`（独立线程）定时器；改时长须 `rt_timer_control` + `start` 两步完成 |
+| **IPC / 同步** | 等待队列统一按优先级唤醒；二值信号量 `k_sem` 与 `k_work` 原生支撑 ISR→线程同步且天然防丢唤醒 | 须显式指定 `FIFO`/`PRIO` 队列策略；Nano 极简裁剪下常用关中断（`PRIMASK`）+ 标志位替代 IPC 同步 |
 
 </div>
 
@@ -26,8 +27,8 @@ layout: default
 
 <!--
 项目的真实起点是两年前的一次移植经历：把 Semtech SWL2001（LoRa Basics Modem）从官方 Zephyr 移植版迁到国产 HC32L196 单片机的裁剪版 RT-Thread Nano 上。
-移植本身就要逐条对齐 40+ 条 HAL 语义——比如 Zephyr 里定时器回调通过 k_work_submit 转交系统工作队列做 SPI，而 RT-Thread Nano 下没有 workqueue，外部唤醒线程在 rt_thread_resume 之后还必须手动补一次 rt_schedule() 才会立刻切回。
-更致命的是调试阶段：挂上 FinSH shell 观测会直接扰动 SWL2001 对时序极度敏感的 Radio Planner，观测行为本身破坏了现场；而在资源受限芯片上又不得不开 -Os -flto 或 -Ofast，最后只剩 JTAG/SWD + GDB 冻结看裸内存，手敲链表遍历痛不欲生。
+表格里总结的是两个 RTOS 在内核语义上的本质差异：比如 Zephyr 唤醒高优先级线程会直接抢占、并内置 k_work 承接中断下半部，而 RT-Thread Nano 的 rt_thread_resume 不自动触发调度、默认也没有 workqueue；定时器执行上下文与重设接口、IPC 等待队列策略与裁剪范围也各不相同。
+落到那次移植里，哪怕只是漏补一次 rt_schedule() 或把耗时操作放错回调上下文，都会在运行期演变成难以复现的状态机异常。更致命的是调试阶段：挂上 FinSH shell 会扰动射频协议栈的严格时序窗口，资源受限又不得不开 -Os -flto 或 -Ofast，最后只剩 JTAG/SWD + GDB 冻结看裸内存，手敲链表遍历痛不欲生。
 -->
 
 ---
@@ -46,12 +47,12 @@ layout: default
       <div>同一 RTOS 在不同版本与宏开关（<TermTip tone="amber" tip="对称多处理（多核调度），开启后 TCB 会新增核归属与亲和性字段。GDR 通过符号探测自动适配多核布局并报告跨核边界。">SMP</TermTip>、<TermTip tone="amber" tip="内存保护单元，FreeRTOS 开启后会将任务与内核对象放入受保护封装结构。GDR 内置 MPU 对象池发现通道以兼容此类固件。">MPU</TermTip>、Heap 算法）下结构体偏移各异，手工硬编码极易静默读错。<WhyBtn title="为什么手工硬编码结构体偏移会“静默读错”？"><p>例如 RT-Thread 开启 <code>RT_USING_SMP</code> 后，会在 <code>struct rt_thread</code> 中间插入 <code>oncpu</code> 字段；若脚本按单核偏移硬编码读取，后续所有字段都会错位，但内存里依然有数值，GDB 不会报错，而是默默输出一屏假数据。</p><p>GDR 通过探测 ELF 符号与 DWARF 宏动态组装 Dataclass Layout，并在缺乏证据时主动拒绝降级。</p></WhyBtn></div>
     </div>
     <div class="wb-card-amber flex-1 flex flex-col justify-center">
-      <div class="wb-card-title">2. 缺少自动化闭环验证基建</div>
-      <div>传统调试脚本改动后只能接真实开发板人工点测，维护成本远高于写初版，难以跨版本演进。</div>
+      <div class="wb-card-title">2. 自动化闭环验证基建门槛高</div>
+      <div>有 <TermTip tone="amber" tip="开源全系统硬件仿真器，可无开发板运行 ARM/RISC-V RTOS 固件并暴露 GDB Stub。GDR 用它构建了多版本多架构全自动回归闭环。">QEMU</TermTip>/<TermTip tone="amber" tip="Antmicro 开源的嵌入式系统仿真平台，擅长高保真模拟量产 MCU、外设与多核板卡。GDR 计划引入它扩展复杂外设与多核回归场景。">Renode</TermTip> 也不等于开箱即用：多数 RTOS 仓库的 CI 以单元测试与编译检查为主，实机功能验证仍依赖真实板卡，调试工具自建回归基建投入巨大。<WhyBtn title="已有 QEMU/Renode，为何嵌入式仍缺自动化闭环验证？"><p><strong>对比通用 OS（如 Linux）</strong>：Linux 单一主线 + 统一 <code>Kbuild</code>，标准镜像可在 QEMU 开箱即跑，且 <code>scripts/gdb/</code> 随内核同仓同步演进，无需外部脚本兼容数十个历史版本。</p><p><strong>嵌入式 RTOS 的三重现实门槛</strong>：</p><ol><li><strong>固件与 BSP 矩阵碎片化</strong>：每个历史版本、指令集与裁剪宏（如 FreeRTOS 22 种配置变体、RT-Thread 多版本 BSP 补丁与双核唤醒代码）都要自建交叉编译链与仿真固件，商业 MCU 还常无对应 QEMU 板卡模型。</li><li><strong>精确停机现场编排难</strong>：验证阻塞链、嵌套中断、上下文切换瞬间与损坏堆，需专门编写场景固件（乃至静态损坏 ELF 快照）并编排 GDB 精准停机。</li><li><strong>独立真值校验与 ROI 倒挂</strong>：防静默读错必须维护独立于生产代码的真值预言机（Oracle），整套验证基建工作量常是调试脚本本身的数倍，传统人力模式难以长期维系。</li></ol></WhyBtn></div>
     </div>
     <div class="wb-card-amber flex-1 flex flex-col justify-center">
       <div class="wb-card-title">3. 商业绑定与社区投入失衡</div>
-      <div>Keil / IAR / Ozone 将内核感知锁在商业 IDE 内；开源社区缺少足够工程投入去打磨跨 RTOS 底座。</div>
+      <div>Keil / IAR / Ozone 将内核感知锁在商业 IDE 内；开源社区缺少足够工程投入去打磨跨 RTOS 底座。<WhyBtn title="商业 IDE 的 RTOS 内核感知做到什么程度？为何无法覆盖开源工作流？"><p>商业工具的内核感知完成度其实很高，但都将能力锁在自家硬件或工具链闭环内：</p><ul><li><strong>SEGGER Ozone</strong>：免插桩查看任务、栈水位、IPC 等待链，支持点选任意非当前任务切换还原调用栈；但强绑定 J-Link 硬件与商业授权，无官方 RT-Thread 插件，且 Zephyr 插件仅保证适配特定厂商分支。</li><li><strong>IAR C-SPY</strong>：覆盖 FreeRTOS、ThreadX、µC/OS、embOS 等，深入到线程级断点与线程级单步；但强绑定昂贵的 IAR IDE 与编译器。</li><li><strong>Keil MDK</strong>：通过 SCVD + Event Recorder 对自家 RTX5 支持极深（状态视图 + 时间轴追踪）；但局限于 Arm Cortex-M 与 Keil 生态，不支持 RISC-V。</li></ul><p>切回 <strong>GCC/Clang + GDB + RISC-V/国产 MCU + RT-Thread + 自动化 CI / Agent</strong> 的开源工作流时，这一层能力依然缺位。</p></WhyBtn></div>
     </div>
   </div>
 
@@ -68,7 +69,7 @@ layout: default
 </div>
 
 <!--
-既然这么刚需，为什么开源社区长期没有一个真正顺手的工具？核心卡在三件事：一是 RTOS 版本和宏配置矩阵太复杂，偏移稍微错位就会静默输出假数据；二是缺乏 QEMU 级闭环回归基建，改一行就得上板子人肉测；三是商业 IDE 把这部分能力做成了护城河。
+既然这么刚需，为什么开源社区长期没有一个真正顺手的工具？核心卡在三件事：一是 RTOS 版本和宏配置矩阵太复杂，偏移稍微错位就会静默输出假数据；二是虽然 QEMU/Renode 早就存在，但多数 RTOS 仓库的 CI 仍以单元测试和编译检查为主，实机功能验证依赖真实板卡——不像 Linux 同仓演进、标准镜像开箱即跑，调试工具想做自动化闭环回归，必须自己补齐跨版本固件矩阵、精准停机现场与独立真值校验，投入远超写脚本本身；三是商业 IDE 把这部分能力做成了护城河。
 开源生态里最接近的是 VS Code 的 mcu-debug/rtos-views 插件：它本身不自解析 ELF/DWARF，而是在停机态通过标准 DAP 协议向底层调试器发细碎的 evaluate/variables/readMemory 请求——所以编译器支持（GCC/Clang/ArmClang/IAR）完全受限于底层调试器后端，刷新慢、强绑定 IDE、只做基础只读列表，也触达不到 .ARM.exidx/.eh_frame 做深度回溯；更重要的是它不区分 RTOS 版本与宏配置，对 RT-Thread 也长期缺位（直到近期才由社区合入初版 PR），且没有自动化验证。
 GDR 从第一天就瞄准反方向：扎根 GDB Python 底层，直读内存与已加载 ELF 的调试信息，用显式版本 + 符号探测 + QEMU 闭环测试保证正确性，同时向上支撑 CLI、VS Code 面板、板级 CI 与 AI Agent。
 -->
@@ -83,10 +84,10 @@ layout: default
 
 | 阶段 | 时间 | 关键里程碑 |
 | --- | --- | --- |
-| **2026.01** | 2026-07 | **RT-Thread 基座跑通**：支持 3.1 / 4.x 内核查看与友好输出，打通 <TermTip tip="开源全系统硬件仿真器，可无开发板运行 ARM/RISC-V RTOS 固件并暴露 GDB Stub。GDR 用它构建了多版本多架构全自动回归闭环。">QEMU</TermTip> 仿真自动验证闭环 |
+| **2026.01** | 2026-07 | **RT-Thread 基座跑通**：支持 3.1 / 4.x 内核查看与友好输出，打通 QEMU 仿真自动验证闭环 |
 | **2026.02** | 2026-08 | **常用调试能力成形**：按名称或地址统一查任务与同步对象，补齐堆诊断与自适应终端表格 |
 | **2026.03** | 2026-09 | **多 RTOS 与共享架构**：落地 FreeRTOS 六通道对象发现（5 路自动扫描 + 手动指定）<WhyBtn title="为什么 FreeRTOS 需要六通道对象发现？"><p>与 RT-Thread 维护全局 <code>rt_object_container[]</code> 不同，FreeRTOS 默认没有集中登记所有队列、信号量和定时器的全局表，部分句柄只存在用户静态变量或任务等待指针里。</p><p>因此 GDR 联合 <strong>5 路自动扫描</strong>（MPU 池、队列注册表、活跃链表、DWARF 全局符号、任务等待宿主）+ <strong>1 路用户手动指定地址</strong> 交叉去重，并在 <code>Src</code> 列标明发现来源证据。</p></WhyBtn>，抽离公共渲染与分层帮助 |
-| **2026.04** | 2026-10 | **IDE 生态与主动巡检**：提供标准 JSON 接口与 VS Code 面板，支持目标自动识别、堆分布图与停机检查 |
+| **2026.04** | 2026-10 | **IDE 生态与堆健康**：提供标准 JSON 接口与 VS Code 面板，支持目标自动识别、堆分布图与停机检查 |
 | **2026.05** | 2026-11 | **跨架构全场景栈回溯**：覆盖 ARM 与 RISC-V 的任务、中断、故障、调度切换及裸机调用栈还原 |
 | **最新进展** | 2026-12 | **工程化与质量门控**：兼容高阶编译优化，收敛为 65 个生产模块，建立双层覆盖率与<TermTip tip="通过自动向源码注入微小缺陷（如反转条件分支）检验测试集能否抓出 Bug。GDR 对核心模块启用 Tier 1 mutmut 门禁防止假覆盖。">变异测试</TermTip>门禁 |
 
@@ -120,7 +121,7 @@ class: text-center
   </div>
   <div class="callout">
     <strong>三、待推进工作</strong><br/>
-    硬门控下沉、测试重构、<TermTip tip="QEMU 机器协议（QMP）与开源嵌入式仿真平台 Renode，可模拟更丰富的真实外设与多核板卡。GDR 计划引入它们扩展外设与多核回归场景。">QMP/Renode</TermTip> 与 Zephyr
+    硬门控下沉、测试重构、<TermTip tip="QEMU 机器协议（QEMU Machine Protocol），通过 JSON 接口直接查询和控制 QEMU 虚拟机底层状态。GDR 计划引入它作为高精度状态桥梁，弥补纯 GDB 视角盲区。">QMP</TermTip>/Renode 与 Zephyr
   </div>
 </div>
 

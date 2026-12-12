@@ -5,6 +5,7 @@ interface AnchorEntry {
   left: number
   top: number
   mode?: string
+  ocr_box_px?: [number, number, number, number]
 }
 
 const SLIDE_ID = 'backtrace-fail-closed'
@@ -18,6 +19,24 @@ function anchorStyle(id: string, fallbackLeft: number, fallbackTop: number) {
     left: `${left}%`,
     top: `${top}%`,
     transform: 'translate(-50%, -50%)',
+  }
+}
+
+function tokenBoxStyle(id: string, padX = 8, padY = 10) {
+  const box = slideAnchors[id]?.ocr_box_px
+  if (!box) {
+    return { left: '69.1%', top: '78.5%', width: '7.7%', height: '4.9%' }
+  }
+  const [x1, y1, x2, y2] = box
+  const lx = Math.max(0, x1 - padX)
+  const ty = Math.max(0, y1 - padY)
+  const rx = Math.min(1920, x2 + padX)
+  const by = Math.min(1080, y2 + padY)
+  return {
+    left: `${(lx / 1920) * 100}%`,
+    top: `${(ty / 1080) * 100}%`,
+    width: `${((rx - lx) / 1920) * 100}%`,
+    height: `${((by - ty) / 1080) * 100}%`,
   }
 }
 </script>
@@ -78,13 +97,13 @@ function anchorStyle(id: string, fallbackLeft: number, fallbackTop: number) {
       </WhyBtn>
     </div>
 
-    <!-- Step 5: 函数尾声指令推演 -->
+    <!-- Step 5: Epilogue 推演 -->
     <div
       class="absolute z-20 gdr-anchor-pin"
       :data-anchor-id="'step5-epilogue'"
       :style="anchorStyle('step5-epilogue', 93.59, 36.02)"
     >
-      <WhyBtn title="5. 函数尾声指令推演（Arm 退栈尾部前向证明）">
+      <WhyBtn title="5. Epilogue 推演（Arm 退栈尾部前向证明）">
         <p><strong>具体职责</strong>：仅在 Arm 精确停机 PC 落入 <code>.ARM.exidx</code> 覆盖函数的退栈尾声时运行：默认非异步 <code>.debug_frame</code> 与函数级 EHABI 在退栈中途已失真，GDR 用内置轻解码器做有界前向推演与受检读栈，精准还原调用者（<code>method="epilogue"</code>）。</p>
         <p><strong>落地决策</strong>：遇条件执行块（IT）、条件指令、分支、调用、未弹栈间接返回或未知指令立即不可达即停止，绝不捏造上层帧；RISC-V 天然具备逐 PC 的 DWARF CFI，永不触发此步。</p>
       </WhyBtn>
@@ -124,14 +143,54 @@ function anchorStyle(id: string, fallbackLeft: number, fallbackTop: number) {
     <div
       class="absolute z-20 gdr-anchor-pin"
       :data-anchor-id="'build-reqs'"
-      :style="anchorStyle('build-reqs', 93.44, 77.22)"
+      :style="anchorStyle('build-reqs', 94.06, 69.35)"
     >
       <WhyBtn title="为什么必须带 -g3 -gdwarf-4 -funwind-tables 且不支持 -flto？">
         <ul>
           <li><strong>必须 <code>-g3 -gdwarf-4 -funwind-tables</code></strong>：<code>-g</code> 输出 <code>.debug_frame</code> 与内核结构体类型；<code>-g3 -gdwarf-4</code> 将 CIE 版本锁定在支持的 <code>1/3/4</code> 内并生成 <code>.debug_macro</code>（<code>gdr init/probe</code>、Armv8-M FPU/TrustZone/MPU 与 RISC-V 对齐宏探测必需，不扫描旧 <code>.debug_macinfo</code>）；<code>-funwind-tables</code> 确保每个 C 函数输出确定性回溯表（开启 <code>--gc-sections</code> 时需 <code>KEEP</code> 回溯表段）。</li>
-          <li><strong>为什么不支持 <code>-flto</code></strong>：LTO 会跨编译单元内联关键端口/堆函数（如 <code>vPortDefineHeapRegions</code> 致 <code>heap_5</code> 误判为 <code>heap_4</code>）、将文件级静态内核全局变量重命名为 <code>.lto_priv.&lt;N&gt;</code>、丢弃 <code>.debug_macro</code> 并抹平 DWARF <code>typedef</code> 别名，破坏非侵入式证据链。</li>
+          <li><strong>为什么不支持 <code>-flto</code></strong>：LTO 会跨编译单元内联关键端口/堆函数、改写静态符号名、丢弃 <code>.debug_macro</code> 并抹平 DWARF <code>typedef</code> 别名（详见右侧 <code>-flto</code> 示例浮窗）。</li>
         </ul>
       </WhyBtn>
     </div>
+
+    <!-- 底部右卡行内: 不支持 -flto 直接 hover 热区（带示例代码解释） -->
+    <div
+      class="absolute z-20"
+      :data-anchor-id="'flto-detail'"
+      :style="tokenBoxStyle('flto-detail', 8, 10)"
+    >
+      <TermTip
+        tone="amber"
+        :max-width="510"
+        class="flto-hover-hotspot"
+        style="display:block;width:100%;height:100%;padding:0;text-decoration:none;"
+      >
+        <span class="sr-only">不支持 -flto</span>
+        <template #tip>
+          <p>开启 <code>-flto</code>（链接时优化）后，编译器会跨 <code>.c</code> 单元内联函数、改写静态符号名并裁剪调试节区，破坏 GDR 的非侵入式证据链：</p>
+          <pre style="background:rgba(0,0,0,0.34);padding:7px 9px;border-radius:6px;margin:6px 0;font-size:11.5px;line-height:1.45;white-space:pre-wrap;color:#e2e8f0">/* 源码（heap_5.c / tasks.c）*/
+void vPortDefineHeapRegions(const HeapRegion_t *pxRegions);
+static List_t pxReadyTasksLists[configMAX_PRIORITIES];
+
+/* -fno-lto 编译后的 ELF 符号与节区 */
+T vPortDefineHeapRegions        // 符号存在 → 准确识别 heap_5
+b pxReadyTasksLists             // 原始静态符号名可查
+.debug_macro                    // 保留编译宏（FPU/MPU/TrustZone）
+
+/* -flto 编译后的 ELF 符号与节区 */
+(vPortDefineHeapRegions 内联进 main → 符号消失，误判为 heap_4)
+b pxReadyTasksLists.lto_priv.0  // 静态符号被改名，按原名查找失败
+(无 .debug_macro；typedef 别名被抹平)</pre>
+          <p>为坚持<strong>停机只读与不可达即停止</strong>，调试固件需使用 <code>-fno-lto</code> 构建。</p>
+        </template>
+      </TermTip>
+    </div>
   </div>
 </template>
+
+<style scoped>
+.flto-hover-hotspot {
+  border-bottom: 2px dotted #d97706;
+  border-radius: 4px;
+}
+</style>

@@ -48,123 +48,170 @@
   },
   "backtrace-fail-closed": {
     "step1-bounds": {
-      "left": 18.91,
-      "top": 36.02,
+      "left": 18.75,
+      "top": 32.13,
       "mode": "box-top-right",
       "query": "1. 栈界与轮廓",
       "matched_text": "1.栈界与轮廓",
-      "confidence": 0.97,
+      "confidence": 0.995,
       "border_detected": true,
       "ocr_box_px": [
-        146.0,
-        419.0,
-        340.0,
-        455.0
+        140.0,
+        377.0,
+        330.0,
+        413.0
       ]
     },
     "step2-ehabi": {
-      "left": 37.55,
-      "top": 36.02,
+      "left": 37.5,
+      "top": 32.13,
       "mode": "box-top-right",
       "query": "2. ARM EHABI",
       "matched_text": "2. ARM EHABI",
-      "confidence": 0.971,
+      "confidence": 0.968,
       "border_detected": true,
       "ocr_box_px": [
-        498.0,
-        401.0,
-        704.0,
-        435.0
+        494.0,
+        359.0,
+        700.0,
+        393.0
       ]
     },
     "step3-cfi": {
       "left": 56.25,
-      "top": 36.02,
+      "top": 32.13,
       "mode": "box-top-right",
       "query": "3. DWARF CFI",
       "matched_text": "3. DWARF CFI",
-      "confidence": 0.973,
+      "confidence": 0.966,
       "border_detected": true,
       "ocr_box_px": [
-        858.0,
-        401.0,
-        1062.0,
-        435.0
+        856.0,
+        359.0,
+        1056.0,
+        393.0
       ]
     },
     "step4-leaf": {
-      "left": 74.9,
-      "top": 36.02,
+      "left": 75.0,
+      "top": 32.13,
       "mode": "box-top-right",
       "query": "4. 叶函数返回证明",
       "matched_text": "4.叶函数返回证明",
-      "confidence": 0.998,
-      "border_detected": true,
-      "ocr_box_px": [
-        1188.0,
-        419.0,
-        1446.0,
-        453.0
-      ]
-    },
-    "step5-epilogue": {
-      "left": 93.59,
-      "top": 36.02,
-      "mode": "box-top-right",
-      "query": "5. 函数尾声指令推演",
-      "matched_text": "5.函数尾声指令推演",
-      "confidence": 0.998,
-      "border_detected": true,
-      "ocr_box_px": [
-        1550.0,
-        419.0,
-        1802.0,
-        453.0
-      ]
-    },
-    "no-gdb-unwind": {
-      "left": 32.66,
-      "top": 77.04,
-      "mode": "box-top-right",
-      "query": "不依赖 GDB 已有栈回溯",
-      "matched_text": "不依赖GDB已有栈回溯",
-      "confidence": 0.98,
-      "border_detected": true,
-      "ocr_box_px": [
-        140.0,
-        854.0,
-        486.0,
-        887.0
-      ]
-    },
-    "design-layers": {
-      "left": 63.12,
-      "top": 77.04,
-      "mode": "box-top-right",
-      "query": "三层解耦与跨栈门控",
-      "matched_text": "三层解耦与跨栈门控",
-      "confidence": 0.99,
-      "border_detected": true,
-      "ocr_box_px": [
-        724.0,
-        852.0,
-        1022.0,
-        891.0
-      ]
-    },
-    "build-reqs": {
-      "left": 93.44,
-      "top": 77.22,
-      "mode": "box-top-right",
-      "query": "编译要求",
-      "matched_text": "编译要求",
       "confidence": 0.999,
       "border_detected": true,
       "ocr_box_px": [
-        1306.0,
-        850.0,
-        1442.0,
+        1194.0,
+        377.0,
+        1440.0,
+        411.0
+      ]
+    },
+    "step5-epilogue": {
+      "left": 93.75,
+      "top": 32.13,
+      "mode": "box-top-right",
+      "query": "5. Epilogue 推演",
+      "matched_text": "5.Epilogue 推演",
+      "confidence": 0.967,
+      "border_detected": true,
+      "ocr_box_px": [
+        1558.0,
+        375.0,
+        1794.0,
+        415.0
+      ]
+    },
+    "no-gdb-unwind": {
+      "left": 31.56,
+      "top": 69.35,
+      "mode": "box-top-right",
+      "query": "不依赖 GDB 已有栈回溯",
+      "matched_text": "不依赖GDB已有栈回溯",
+      "confidence": 0.977,
+      "border_detected": true,
+      "ocr_box_px": [
+        136.0,
+        766.0,
+        458.0,
+        806.0
+      ]
+    },
+    "design-layers": {
+      "left": 62.81,
+      "top": 69.35,
+      "mode": "box-top-right",
+      "query": "三层解耦与跨栈门控",
+      "matched_text": "三层解耦与跨栈门控",
+      "confidence": 0.982,
+      "border_detected": true,
+      "ocr_box_px": [
+        736.0,
+        768.0,
+        1006.0,
+        802.0
+      ]
+    },
+    "build-reqs": {
+      "left": 94.06,
+      "top": 69.35,
+      "mode": "box-top-right",
+      "query": "编译要求",
+      "matched_text": "编译要求",
+      "confidence": 0.998,
+      "border_detected": true,
+      "ocr_box_px": [
+        1336.0,
+        768.0,
+        1460.0,
+        804.0
+      ]
+    },
+    "flto-detail": {
+      "left": 77.81,
+      "top": 81.53,
+      "mode": "token-right",
+      "query": "不支持 -flto",
+      "matched_text": "不支持-flto",
+      "confidence": 0.992,
+      "border_detected": null,
+      "ocr_box_px": [
+        1334.0,
+        858.0,
+        1466.0,
         891.0
+      ]
+    }
+  },
+  "arch-multi-rtos": {
+    "core-decoupling": {
+      "left": 60.57,
+      "top": 44.91,
+      "mode": "box-top-right",
+      "query": "src/core/（零 RTOS 标识）",
+      "matched_text": "src/core/ (零 RTOS 标识)",
+      "confidence": 0.975,
+      "border_detected": true,
+      "ocr_box_px": [
+        446.0,
+        480.0,
+        822.0,
+        520.0
+      ]
+    },
+    "rtos-adapter": {
+      "left": 60.73,
+      "top": 60.93,
+      "mode": "token-right",
+      "query": "实现 RtosAdapter",
+      "matched_text": "！实现 RtosAdapter",
+      "confidence": 0.976,
+      "border_detected": null,
+      "ocr_box_px": [
+        926.0,
+        641.0,
+        1138.0,
+        675.0
       ]
     }
   }

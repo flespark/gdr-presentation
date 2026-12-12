@@ -42,8 +42,8 @@ RAW_DIR = ROOT / "assets" / "slides-raw"
 ANCHORS_JSON = ROOT / "data" / "slide-anchors.json"
 DEBUG_DIR = ROOT / ".cache" / "anchor-debug"
 
-# Dark-slate card border luminance threshold (matches #1E293B / #334155 single-line strokes)
-BORDER_LUMA_THRESHOLD = 135
+# Card border luminance threshold (matches dark-slate, emerald, blue, and warm amber single-line strokes; soft fills are >220)
+BORDER_LUMA_THRESHOLD = 165
 # Approximate rendered (?) button diameter on a 1920x1080 canvas (~17px on 980px Slidev = ~33px on 1920px)
 BUTTON_DIAMETER_PX = 32
 

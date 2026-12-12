@@ -279,3 +279,8 @@
   max-width: 100%;
   height: auto;
 }
+
+/* Workaround for Slidev #2519: hide Goto autocomplete list when dialog is closed */
+#slidev-goto-dialog.-top-20 .autocomplete-list {
+  display: none;
+}

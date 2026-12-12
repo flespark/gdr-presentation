@@ -33,22 +33,37 @@ gdr/                        Read-only local reference checkout of flespark/gdr (
 
 ## Slide Authoring & Layout Constraints
 
-1. **One core message per slide**: Each slide should communicate one clear takeaway. Put detailed explanations, anecdotes, and transitions into `<!-- ... -->` speaker notes rather than crowding the slide body.
-2. **Text & density budgets (16:9 viewport)**:
+1. **Audience-Aware Writing（基于观众定位的行文原则）**:
+   - **Target audience**: Attendees work in low-level/systems engineering, but **may never have read GDR's source code and may not have RTOS development experience**.
+   - **Plain systems language first**: State each point as a self-contained **"problem → approach → engineering payoff"** proposition in general systems-engineering terms. Avoid dumping internal filenames, private symbol names, commit hashes, calendar dates, or RTOS-specific jargon without context; when a domain term is unavoidable, explain its role plainly or wrap its first appearance in `<TermTip>`.
+   - **Written technical register vs. speaker notes（书面技术体与口述备注分离）**: Slide bodies, headings, and tables MUST use **concise, objective written technical Chinese** suitable for a systems-engineering conference—do NOT copy conversational phrasing, colloquial idioms, exclamations, or anthropomorphic/rhetorical flourishes from chat prompts (e.g., avoid “多走几步”, “打脸”, “摸清”, “抠函数”, “恍然大悟”). Place personal reflections, anecdotes, and spoken transitions strictly inside `<!-- ... -->` speaker notes.
+2. **One core message per slide**: Each slide should communicate one clear takeaway. Put detailed explanations, anecdotes, and transitions into `<!-- ... -->` speaker notes rather than crowding the slide body.
+3. **Text & density budgets (16:9 viewport)**:
    - Aim for `<= 5` bullet points per slide and `<= 25` Chinese characters per bullet.
    - Keep code blocks `<= 15` lines; use Slidev line highlighting (`{1|3-5|all}`) or ```` ```md magic-move ```` instead of dumping long files.
    - Keep Markdown tables `<= 5` columns and `<= 6` rows with concise cell values.
-3. **Hybrid Visual Workflow (Slidev Native + Banana Hero Diagrams)**:
+4. **Hybrid Visual Workflow (Slidev Native + Banana Hero Diagrams)**:
    - Use Slidev native Markdown/CSS/tables/code for standard text, table, and code slides (automatically styled by `style.css` with uniform bottom-right monochrome GDR watermark).
    - For complex multi-tier architecture or hero flow diagrams, generate **no-watermark 16:9 base slides** following `docs/banana-prompt-spec.md`, save raw outputs to `assets/slides-raw/`, run `scripts/postprocess_slide.py --all` to standardize resolution (`1920×1080`) and composite the exact uniform monochrome GDR watermark into `public/images/slides/`, and embed them with `layout: full` + `class: wb-full-image`.
    - Use raster images in `public/images/` for the GDR watermark icon (`public/images/gdr-icon.png`), post-processed hero slides (`public/images/slides/`), and real terminal/VS Code/heapmap screenshots.
-4. **Slidev formatting hygiene**:
+5. **Slidev formatting hygiene**:
    - Separate slides with `---` on its own line.
    - Use built-in layouts (`default`, `section`, `two-cols`, `center`, `statement`) cleanly; avoid fragile absolute pixel positioning.
    - Always include Chinese `<!-- ... -->` speaker notes on content slides to keep spoken narrative aligned with visual points.
-5. **Interactive Audience Aids（面向跨底层领域观众的概念提示与结论解释）**:
+6. **Interactive Audience Aids（面向跨底层领域观众的概念提示与结论解释）**:
    - **关键概念首次出现 Hover 解释（`<TermTip tip="...">概念</TermTip>`）**：在每个跨领域关键概念（如 `GDB Python`、`container_of`、`TCB`、`Inferior Call`、`SMP`、`MPU`、`DAP`、`Pretty-Printer`、`ABI` 等）**全 deck 第一次出现**的位置包裹 `<TermTip>`；概念文字加粗并以橙黄色强调（可按卡片背景通过 `tone="default|amber|mint|dark"` 调节对比度），Hover 浮窗使用较高透明度背景（不遮挡阅读幻灯片正文），内容控制在**两句话以内**，说明其核心能力并结合 GDR 实际用途。
    - **直接结论末尾 `(?)` 解释浮窗（`<WhyBtn>...</WhyBtn>`）**：在可能引发观众追问的直接结论句末尾添加 `(?)` 按钮，点击弹出与 Hover 浮窗一致的黑色半透浮窗（无背景虚化、无标题与标题栏；默认弹出在按钮右下角，超出窗口时自动调整为 slide 底部居中；支持鼠标拖动；仅在悬停浮窗时于右上角显示圆形关闭按钮，并支持点击浮窗外或按 `Esc` 关闭），直接给出底层数据结构、组织方式或操作步骤说明（例如解释 RT-Thread / FreeRTOS 的内核对象链表组织与手工查看系统定时器的步骤）。
+7. **表达范例锚点（Golden Example，优先于抽象规则对齐语感）**：
+   - **每页必须守住一个独立、不可替代的工程价值观**；禁止堆砌两段项目历史流水账再套一句空泛口号（如“好架构是被实验逼出来的”）。
+   - **标杆结构（以 P16「经验 1：最强资广工程师 Gemini」为准）**：
+     - **标题**：鲜明立场短命题（如 `经验 1：最强资广工程师 Gemini`），不写“XX 是靠 YY 收出来的”式空泛总结。
+     - **正文**：2～3 条**同一抽象层级**的「方法论命题 + 具体事实锚点」，书面技术体、克制留白：
+       - `- **以开源参考系锚定启动架构**：架构借鉴**星绽 OS**（定位与展示解耦）与 **GEF**（GDB Python 工程规范），测试以 pytest-embedded 为蓝本，压缩初期试错成本`
+       - `- **以公开知识库替代固有经验假设**：决策前主动清零过期经验，借 **firecrawl** 将最新文档沉淀为本地结构化语料，保证代码和文档双端对齐`
+     - **口播注释（`<!-- ... -->`）**：显式分段 `【点题】（可选） / 【事实】 / 【观点】`，补充案例背景、个人反思与反例，**严禁复述正文要点**。
+   - **典型反例对照（Bad → Good）**：
+     - Bad（层级错位 + 观点混杂工具推荐 + 口语）：`经验会随技术演进过期：AI 加速迭代；用 firecrawl 抓文档，以好奇心驱动 Agent 探索前沿`
+     - Good（同层级方法论命题 + 书面技术体）：`以公开知识库替代固有经验假设：决策前主动清零过期经验，借 firecrawl 将最新文档沉淀为本地结构化语料，保证代码和文档双端对齐`
 
 ## Visual Style & Diagram Conventions
 

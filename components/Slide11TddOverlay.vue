@@ -52,7 +52,7 @@ function anchorStyle(id: string, fallbackLeft: number, fallbackTop: number) {
       :style="anchorStyle('snapshot-negative', 46.8, 74.5)"
     >
       <WhyBtn title="为什么单独设置 snapshot 静态 ELF 负测？">
-        <p>正常运行的 QEMU 固件很难稳定复现「调度器链表损坏、<code>ListIntegrityBytes</code> 校验失败、溢出定时器、堆空闲链表计数失配或空闲块误标已分配」等异常态。</p>
+        <p>正常的 QEMU 固件不能一条路径复现「调度器链表损坏、<code>ListIntegrityBytes</code> 校验失败、溢出定时器、堆空闲链表计数失配或空闲块误标已分配」等异常态。</p>
         <p><code>freertos-snapshot</code> 直接在 <code>.data</code> 段预置损坏结构，仅由 GDB <code>file</code> 静态加载（无需启动 QEMU），专门证伪 <code>frt check</code> 的异常检出能力。</p>
       </WhyBtn>
     </div>

@@ -78,21 +78,51 @@ P2 阶段再向复杂硬件生态深化：结合 QMP 与 Renode 覆盖更贴近�
 -->
 
 ---
-layout: center
-class: text-center
+layout: default
 ---
 
-# 感谢聆听 · Q & A
+<div class="h-full grid grid-cols-[1fr_1.15fr] gap-8 items-center">
 
-<div class="text-lg mt-4 opacity-85">
-  实验驱动架构，门控守护质量，人类守住抽象
+<div class="flex flex-col justify-center pr-4 border-r border-slate-200/80">
+  <div class="flex items-center gap-3 mb-4">
+    <img src="/images/gdr-icon.png" alt="GDR" class="w-11 h-11 rounded-lg shadow-sm" />
+    <span class="text-xs font-semibold tracking-wider uppercase text-sky-700 bg-sky-50 border border-sky-200/70 px-2.5 py-1 rounded-full">OSDT 2026</span>
+  </div>
+  <h1 class="!text-[2.15rem] !leading-[1.2] !mb-3">感谢聆听 · Q &amp; A</h1>
+  <div class="text-[1.05rem] text-slate-700 leading-[1.6] mt-1">
+    实验驱动架构，门控守护质量，人类守住抽象
+  </div>
+  <div class="mt-7 space-y-2 text-[0.9rem] text-slate-600">
+    <div>项目仓库：<a href="https://cnb.cool/flespark-2026/gdr" target="_blank" class="font-mono text-sky-700 hover:underline">https://cnb.cool/flespark-2026/gdr</a></div>
+    <div>欢迎提交 Issue、PR 与新 RTOS 适配讨论</div>
+  </div>
 </div>
 
-<div class="mt-8 space-y-2 text-sm opacity-80">
-  <div>项目仓库：<a href="https://github.com/flespark/gdr" target="_blank">https://github.com/flespark/gdr</a></div>
-  <div>欢迎提交 Issue、PR 与新 RTOS 适配讨论</div>
+<div class="flex flex-col justify-between gap-4">
+  <div class="wb-card-blue !p-5 text-[0.86rem] leading-[1.6]">
+    <div class="wb-card-title !text-[1.02rem] !mb-3">致谢 · 参考与受益的开源项目</div>
+    <div class="space-y-2 text-slate-700">
+      <div><strong>架构与调试</strong>：星绽 OS（Asterinas）、GEF、pwndbg、RTOS-Views</div>
+      <div><strong>仿真与模糊</strong>：Unicorn、angr、AFL++ unicornafl、BaseSAFE、Fuzzware、pytest-embedded</div>
+      <div><strong>对拍与门禁</strong>：pyelftools、Capstone、mutmut、QEMU</div>
+      <div><strong>文档与治理</strong>：DeepSeek Harness、OpenSpec、Vale</div>
+      <div><strong>底层与 RTOS</strong>：GNU GDB、RT-Thread、FreeRTOS</div>
+    </div>
+  </div>
+
+  <div class="wb-card-amber !px-5 !py-3.5 flex items-center justify-between">
+    <div class="text-[0.92rem] font-semibold text-slate-800">CI 赞助</div>
+    <a href="https://cnb.cool" target="_blank" class="flex items-center gap-2.5 no-underline hover:opacity-85 transition-opacity">
+      <img src="/images/cnb-logo.svg" alt="CNB" class="w-8 h-8 object-contain" />
+      <span class="text-[1rem] font-bold tracking-tight text-slate-900">CNB</span>
+      <span class="text-[0.82rem] font-mono text-slate-500">cnb.cool</span>
+    </a>
+  </div>
+</div>
+
 </div>
 
 <!--
 谢谢大家！欢迎就 GDR 的调试架构、栈回溯细节，或者 Agent 协作与测试门控实践一起交流提问。
+最后也特别感谢开源社区——正是站在星绽 OS、GEF、pwndbg、Unicorn、BaseSAFE、Fuzzware、DeepSeek Harness 等一众优秀开源项目的肩膀上，GDR 才能在有限人力下快速收敛成形；同时也感谢 CNB 为 GDR 的多矩阵 CI 提供算力赞助。
 -->

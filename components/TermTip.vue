@@ -1,13 +1,18 @@
 <script setup lang="ts">
 import { ref, nextTick } from 'vue'
 
+defineOptions({ inheritAttrs: false })
+
 const props = withDefaults(
   defineProps<{
-    tip: string
+    tip?: string
     tone?: 'default' | 'amber' | 'mint' | 'dark'
+    maxWidth?: number
   }>(),
   {
+    tip: '',
     tone: 'default',
+    maxWidth: 310,
   },
 )
 
@@ -19,7 +24,7 @@ function updatePosition() {
   const el = triggerRef.value
   if (!el) return
   const rect = el.getBoundingClientRect()
-  const maxWidth = 310
+  const maxWidth = Math.min(props.maxWidth, window.innerWidth - 24)
   const margin = 12
   let left = rect.left + rect.width / 2 - maxWidth / 2
   left = Math.max(margin, Math.min(left, window.innerWidth - maxWidth - margin))
@@ -56,6 +61,7 @@ function hide() {
     ref="triggerRef"
     class="gdr-term"
     :class="`gdr-term--${props.tone}`"
+    v-bind="$attrs"
     tabindex="0"
     @mouseenter="show"
     @mouseleave="hide"
@@ -74,7 +80,7 @@ function hide() {
       role="tooltip"
     >
       <div class="gdr-term-popover-body">
-        {{ props.tip }}
+        <slot name="tip">{{ props.tip }}</slot>
       </div>
     </div>
   </Teleport>
@@ -152,5 +158,27 @@ function hide() {
 .gdr-term-popover-body {
   white-space: normal;
   word-break: break-word;
+}
+
+.gdr-term-popover-body :deep(strong) {
+  color: #fde68a;
+  font-weight: 700;
+}
+
+.gdr-term-popover-body :deep(p) {
+  margin: 0 0 6px;
+}
+
+.gdr-term-popover-body :deep(p:last-child) {
+  margin-bottom: 0;
+}
+
+.gdr-term-popover-body :deep(code) {
+  font-family: "JetBrains Mono", "Fira Code", Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: #fde68a;
 }
 </style>

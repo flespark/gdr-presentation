@@ -4,7 +4,7 @@ colorSchema: light
 title: 用 Agent 造一个多 RTOS GDB 调试框架：GDR 架构演进与实验驱动开发实践
 info: |
   OSDT 开源开发工具大会演讲幻灯片
-  项目仓库：https://github.com/flespark/gdr
+  项目仓库：https://cnb.cool/flespark-2026/gdr
 class: text-center
 highlighter: shiki
 drawings:
@@ -23,7 +23,7 @@ aspectRatio: 16/9
 </div>
 
 <div class="pt-3 text-sm opacity-65">
-  项目仓库：<a href="https://github.com/flespark/gdr" target="_blank">github.com/flespark/gdr</a>
+  项目仓库：<a href="https://cnb.cool/flespark-2026/gdr" target="_blank">cnb.cool/flespark-2026/gdr</a>
 </div>
 
 <!--
