@@ -152,7 +152,7 @@ const cliSteps: CliDemoStep[] = [
           '[gdr]   folded: 1 regions, 31618 B in hatched bands',
         ],
         image: {
-          src: '/images/demos/heap-map-demo.png',
+          src: `${import.meta.env.BASE_URL}images/demos/heap-map-demo.png`,
           alt: 'GDR rtt heap dump 终端内联堆占用位图',
           caption: 'iTerm2 / Kitty 终端内联渲染输出（其他终端或 VS Code 自动保存为 PNG）',
         },

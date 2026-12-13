@@ -7,6 +7,7 @@ interface AnchorEntry {
   mode?: string
 }
 
+const baseUrl = import.meta.env.BASE_URL
 const SLIDE_ID = 'arch-multi-rtos'
 const slideAnchors = (anchorsData as Record<string, Record<string, AnchorEntry>>)[SLIDE_ID] ?? {}
 
@@ -25,7 +26,7 @@ function anchorStyle(id: string, fallbackLeft: number, fallbackTop: number) {
 <template>
   <div class="relative w-full h-full" :data-anchor-slide="SLIDE_ID">
     <img
-      :src="'/images/slides/arch-multi-rtos.png'"
+      :src="`${baseUrl}images/slides/arch-multi-rtos.png`"
       alt="多 RTOS 兼容分层架构"
       class="wb-slide-img"
     />

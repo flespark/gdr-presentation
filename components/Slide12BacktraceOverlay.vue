@@ -8,6 +8,7 @@ interface AnchorEntry {
   ocr_box_px?: [number, number, number, number]
 }
 
+const baseUrl = import.meta.env.BASE_URL
 const SLIDE_ID = 'backtrace-fail-closed'
 const slideAnchors = (anchorsData as Record<string, Record<string, AnchorEntry>>)[SLIDE_ID] ?? {}
 
@@ -44,7 +45,7 @@ function tokenBoxStyle(id: string, padX = 8, padY = 10) {
 <template>
   <div class="relative w-full h-full" :data-anchor-slide="SLIDE_ID">
     <img
-      :src="'/images/slides/backtrace-fail-closed.png'"
+      :src="`${baseUrl}images/slides/backtrace-fail-closed.png`"
       alt="栈回溯决策：不可达即停止，绝不暴力扫栈"
       class="wb-slide-img"
     />
